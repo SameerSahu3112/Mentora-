@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { studentAPI } from "@/app/lib/api";
 import StudentLayout from "@/app/components/layouts/StudentLayout";
 
