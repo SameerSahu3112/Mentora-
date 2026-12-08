@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 export default function AdminApplications() {
   const [applications, setApplications] = useState([]);
   const [loading, setLoading] = useState(true);
-  const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://mentora-1-gkgq.onrender.com/api/v1';
+  const API_URL = '/api/v1';
 
   useEffect(() => {
     fetch(`${API_URL}/admin/applications`, {
@@ -20,7 +20,7 @@ export default function AdminApplications() {
 
   const statusColors = {
     pending: 'bg-desert-sand-light text-desert-sand-dark border border-desert-sand-border',
-    approved: 'bg-abyss-teal-light text-abyss-teal border border-abyss-teal',
+    approved: 'bg-primary-container/40 text-primary border border-primary/40',
     rejected: 'bg-error-light text-error border border-error',
     cancelled: 'bg-border-color text-secondary border border-border-color',
   };
@@ -43,10 +43,10 @@ export default function AdminApplications() {
             <thead>
               <tr className="bg-[#082326]/50 border-b border-[#8A9294]/20">
                 <th className="px-4 py-3 text-xs font-semibold text-[#E0C19D] uppercase">Student</th>
-                <th className="px-4 py-3 text-xs font-semibold text-abyss-teal uppercase">Course</th>
-                <th className="px-4 py-3 text-xs font-semibold text-abyss-teal uppercase">Batch</th>
-                <th className="px-4 py-3 text-xs font-semibold text-abyss-teal uppercase">Status</th>
-                <th className="px-4 py-3 text-xs font-semibold text-abyss-teal uppercase">Applied</th>
+                <th className="px-4 py-3 text-xs font-semibold text-on-surface-variant uppercase">Course</th>
+                <th className="px-4 py-3 text-xs font-semibold text-on-surface-variant uppercase">Batch</th>
+                <th className="px-4 py-3 text-xs font-semibold text-on-surface-variant uppercase">Status</th>
+                <th className="px-4 py-3 text-xs font-semibold text-on-surface-variant uppercase">Applied</th>
               </tr>
             </thead>
             <tbody>

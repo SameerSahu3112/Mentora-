@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 export default function AdminEnrollments() {
   const [enrollments, setEnrollments] = useState([]);
   const [loading, setLoading] = useState(true);
-  const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://mentora-1-gkgq.onrender.com/api/v1';
+  const API_URL = '/api/v1';
 
   useEffect(() => {
     fetch(`${API_URL}/admin/enrollments`, {
@@ -20,7 +20,7 @@ export default function AdminEnrollments() {
 
   const statusColors = {
     pending_payment: 'bg-desert-sand-light text-desert-sand-dark border border-desert-sand-border',
-    active: 'bg-abyss-teal-light text-abyss-teal border border-abyss-teal',
+    active: 'bg-primary-container/40 text-primary border border-primary/40',
     expired: 'bg-error-light text-error border border-error',
     cancelled: 'bg-border-color text-secondary border border-border-color',
     rejected: 'bg-error-light text-error border border-error',
@@ -44,10 +44,10 @@ export default function AdminEnrollments() {
             <thead>
               <tr className="bg-[#082326]/50 border-b border-[#8A9294]/20">
                 <th className="px-4 py-3 text-xs font-semibold text-[#E0C19D] uppercase">Student</th>
-                <th className="px-4 py-3 text-xs font-semibold text-abyss-teal uppercase">Course</th>
-                <th className="px-4 py-3 text-xs font-semibold text-abyss-teal uppercase">Batch</th>
-                <th className="px-4 py-3 text-xs font-semibold text-abyss-teal uppercase">Status</th>
-                <th className="px-4 py-3 text-xs font-semibold text-abyss-teal uppercase">Access Until</th>
+                <th className="px-4 py-3 text-xs font-semibold text-on-surface-variant uppercase">Course</th>
+                <th className="px-4 py-3 text-xs font-semibold text-on-surface-variant uppercase">Batch</th>
+                <th className="px-4 py-3 text-xs font-semibold text-on-surface-variant uppercase">Status</th>
+                <th className="px-4 py-3 text-xs font-semibold text-on-surface-variant uppercase">Access Until</th>
               </tr>
             </thead>
             <tbody>

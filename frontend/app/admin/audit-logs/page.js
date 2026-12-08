@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 export default function AdminAuditLogs() {
   const [logs, setLogs] = useState([]);
   const [loading, setLoading] = useState(true);
-  const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://mentora-1-gkgq.onrender.com/api/v1';
+  const API_URL = '/api/v1';
 
   useEffect(() => {
     fetch(`${API_URL}/admin/audit-logs`, {
@@ -36,9 +36,9 @@ export default function AdminAuditLogs() {
             <thead>
               <tr className="bg-[#082326]/50 border-b border-[#8A9294]/20">
                 <th className="px-4 py-3 text-xs font-semibold text-[#E0C19D] uppercase">Time</th>
-                <th className="px-4 py-3 text-xs font-semibold text-abyss-teal uppercase">Actor</th>
-                <th className="px-4 py-3 text-xs font-semibold text-abyss-teal uppercase">Action</th>
-                <th className="px-4 py-3 text-xs font-semibold text-abyss-teal uppercase">Entity</th>
+                <th className="px-4 py-3 text-xs font-semibold text-on-surface-variant uppercase">Actor</th>
+                <th className="px-4 py-3 text-xs font-semibold text-on-surface-variant uppercase">Action</th>
+                <th className="px-4 py-3 text-xs font-semibold text-on-surface-variant uppercase">Entity</th>
               </tr>
             </thead>
             <tbody>

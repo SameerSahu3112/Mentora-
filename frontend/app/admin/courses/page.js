@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 export default function AdminCourses() {
   const [courses, setCourses] = useState([]);
   const [loading, setLoading] = useState(true);
-  const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://mentora-1-gkgq.onrender.com/api/v1';
+  const API_URL = '/api/v1';
 
   useEffect(() => {
     fetch(`${API_URL}/courses/`, {
@@ -36,11 +36,11 @@ export default function AdminCourses() {
             <thead>
               <tr className="bg-[#082326]/50 border-b border-[#8A9294]/20">
                 <th className="px-4 py-3 text-xs font-semibold text-[#E0C19D] uppercase">Course Name</th>
-                <th className="px-4 py-3 text-xs font-semibold text-abyss-teal uppercase">Exam Target</th>
-                <th className="px-4 py-3 text-xs font-semibold text-abyss-teal uppercase">Price</th>
-                <th className="px-4 py-3 text-xs font-semibold text-abyss-teal uppercase">Exam Date</th>
-                <th className="px-4 py-3 text-xs font-semibold text-abyss-teal uppercase">Status</th>
-                <th className="px-4 py-3 text-xs font-semibold text-abyss-teal uppercase">Actions</th>
+                <th className="px-4 py-3 text-xs font-semibold text-on-surface-variant uppercase">Exam Target</th>
+                <th className="px-4 py-3 text-xs font-semibold text-on-surface-variant uppercase">Price</th>
+                <th className="px-4 py-3 text-xs font-semibold text-on-surface-variant uppercase">Exam Date</th>
+                <th className="px-4 py-3 text-xs font-semibold text-on-surface-variant uppercase">Status</th>
+                <th className="px-4 py-3 text-xs font-semibold text-on-surface-variant uppercase">Actions</th>
               </tr>
             </thead>
             <tbody>

@@ -7,7 +7,7 @@ export default function MentorshipPage() {
   const [sessions, setSessions] = useState([]);
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
-  const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+  const API_URL = '/api/v1';
 
   useEffect(() => {
     fetch(`${API_URL}/mentorship/sessions/upcoming/placeholder-batch-id`, {
@@ -69,7 +69,7 @@ export default function MentorshipPage() {
             <div className="space-y-3">
               {bookings.map((booking) => (
                 <div key={booking.id} className="bg-[#082326] p-3 rounded-lg shadow-sm border border-[#8A9294]/20">
-                  <h3 className="text-sm font-medium text-abyss-teal">Booking #{booking.id.slice(-6)}</h3>
+                  <h3 className="text-sm font-medium text-on-surface-variant">Booking #{booking.id.slice(-6)}</h3>
                   <p className="text-secondary text-sm mt-1">Status: {booking.status}</p>
                   {booking.confirmed_time && (
                     <p className="text-secondary text-sm">Confirmed: {new Date(booking.confirmed_time).toLocaleDateString()}</p>

@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 export default function AdminMentorship() {
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
-  const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://mentora-1-gkgq.onrender.com/api/v1';
+  const API_URL = '/api/v1';
 
   useEffect(() => {
     fetch(`${API_URL}/mentorship/bookings`, {
@@ -44,10 +44,10 @@ export default function AdminMentorship() {
             <thead>
               <tr className="bg-[#082326]/50 border-b border-[#8A9294]/20">
                 <th className="px-4 py-3 text-xs font-semibold text-[#E0C19D] uppercase">Student</th>
-                <th className="px-4 py-3 text-xs font-semibold text-abyss-teal uppercase">Mentor</th>
-                <th className="px-4 py-3 text-xs font-semibold text-abyss-teal uppercase">Status</th>
-                <th className="px-4 py-3 text-xs font-semibold text-abyss-teal uppercase">Preferred Time</th>
-                <th className="px-4 py-3 text-xs font-semibold text-abyss-teal uppercase">Confirmed Time</th>
+                <th className="px-4 py-3 text-xs font-semibold text-on-surface-variant uppercase">Mentor</th>
+                <th className="px-4 py-3 text-xs font-semibold text-on-surface-variant uppercase">Status</th>
+                <th className="px-4 py-3 text-xs font-semibold text-on-surface-variant uppercase">Preferred Time</th>
+                <th className="px-4 py-3 text-xs font-semibold text-on-surface-variant uppercase">Confirmed Time</th>
               </tr>
             </thead>
             <tbody>

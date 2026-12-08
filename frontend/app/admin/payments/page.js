@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 export default function AdminPayments() {
   const [payments, setPayments] = useState([]);
   const [loading, setLoading] = useState(true);
-  const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://mentora-1-gkgq.onrender.com/api/v1';
+  const API_URL = '/api/v1';
 
   useEffect(() => {
     fetch(`${API_URL}/admin/payments`, {
@@ -20,7 +20,7 @@ export default function AdminPayments() {
 
   const statusColors = {
     pending_payment: 'bg-desert-sand-light text-desert-sand-dark border border-desert-sand-border',
-    verified: 'bg-abyss-teal-light text-abyss-teal border border-abyss-teal',
+    verified: 'bg-primary-container/40 text-primary border border-primary/40',
     rejected: 'bg-error-light text-error border border-error',
     cancelled: 'bg-border-color text-secondary border border-border-color',
     approved: 'bg-[#E0C19D]/20 text-[#FEDDB7] border border-[#E0C19D]/50',
@@ -44,12 +44,12 @@ export default function AdminPayments() {
             <thead>
               <tr className="bg-[#082326]/50 border-b border-[#8A9294]/20">
                 <th className="px-4 py-3 text-xs font-semibold text-[#E0C19D] uppercase">Student</th>
-                <th className="px-4 py-3 text-xs font-semibold text-abyss-teal uppercase">Course</th>
-                <th className="px-4 py-3 text-xs font-semibold text-abyss-teal uppercase">Batch</th>
-                <th className="px-4 py-3 text-xs font-semibold text-abyss-teal uppercase">Amount</th>
-                <th className="px-4 py-3 text-xs font-semibold text-abyss-teal uppercase">Status</th>
-                <th className="px-4 py-3 text-xs font-semibold text-abyss-teal uppercase">Date</th>
-                <th className="px-4 py-3 text-xs font-semibold text-abyss-teal uppercase">Actions</th>
+                <th className="px-4 py-3 text-xs font-semibold text-on-surface-variant uppercase">Course</th>
+                <th className="px-4 py-3 text-xs font-semibold text-on-surface-variant uppercase">Batch</th>
+                <th className="px-4 py-3 text-xs font-semibold text-on-surface-variant uppercase">Amount</th>
+                <th className="px-4 py-3 text-xs font-semibold text-on-surface-variant uppercase">Status</th>
+                <th className="px-4 py-3 text-xs font-semibold text-on-surface-variant uppercase">Date</th>
+                <th className="px-4 py-3 text-xs font-semibold text-on-surface-variant uppercase">Actions</th>
               </tr>
             </thead>
             <tbody>
