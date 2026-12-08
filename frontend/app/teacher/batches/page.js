@@ -9,7 +9,7 @@ export default function TeacherBatches() {
   const API_URL = '/api/v1';
 
   useEffect(() => {
-    fetch(`${API_URL}/batches/`, { credentials: 'include' })
+    fetch(`${API_URL}/batches/teacher/my-batches`, { credentials: 'include' })
       .then((res) => res.json())
       .then((data) => setBatches(Array.isArray(data) ? data : []))
       .catch(() => setBatches([]))

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from 'next/link';
+import ChangePasswordForm from '@/app/components/ChangePasswordForm';
 import { useEffect, useState } from 'react';
 
 export default function TeacherProfile() {
@@ -59,6 +60,12 @@ export default function TeacherProfile() {
             <p className="text-secondary text-sm">Your phone number is not displayed to students for privacy. Students can contact you through mentorship bookings.</p>
           </div>
         </div>
+
+        <section className="mt-6 rounded-[1.5rem] border border-[#8A9294]/20 bg-[#082326] p-6">
+          <h2 className="text-lg font-bold text-[#E0C19D] mb-1">Change password</h2>
+          <p className="text-secondary text-sm mb-5">Rotate the password you use to sign in.</p>
+          <ChangePasswordForm />
+        </section>
       </div>
     </main>
   );

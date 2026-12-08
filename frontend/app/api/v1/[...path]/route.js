@@ -58,6 +58,22 @@ async function proxy(request) {
   let upstream;
   try {
     upstream = await fetch(`${API_ORIGIN}${pathname}${search}`, init);
+
+    // Follow same-origin redirects internally. Next normalises trailing
+    // slashes before this handler runs, while FastAPI redirects to the
+    // slash-suffixed route, so following here avoids a redirect loop.
+    for (let hop = 0; hop < 2; hop += 1) {
+      if (!(upstream.status >= 300 && upstream.status < 400)) break;
+      if (!["GET", "HEAD"].includes(request.method)) break;
+
+      const location = upstream.headers.get("location");
+      if (!location) break;
+
+      const target = new URL(location, API_ORIGIN);
+      if (target.origin !== new URL(API_ORIGIN).origin) break;
+
+      upstream = await fetch(target.toString(), init);
+    }
   } catch (error) {
     return Response.json(
       { title: "Backend unavailable", detail: "Could not reach the Mentora API." },

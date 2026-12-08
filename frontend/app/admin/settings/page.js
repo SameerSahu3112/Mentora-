@@ -1,33 +1,42 @@
-"use client";
+import ChangePasswordForm from "@/app/components/ChangePasswordForm";
 
 export default function AdminSettings() {
   return (
-    <main className="min-h-screen bg-[#001719] p-6">
-      <div className="max-w-4xl mx-auto">
-        <nav className="mb-6"><a href="/admin/dashboard" className="text-[#E0C19D] hover:text-[#E0C19D] text-sm font-medium">← Back to Dashboard</a></nav>
-        <h1 className="text-2xl font-bold text-[#E0C19D] mb-6">Settings</h1>
-        <div className="bg-[#082326] p-6 rounded-lg shadow-sm border border-[#8A9294]/20">
-          <h2 className="text-lg font-bold text-[#E0C19D] mb-4">Application Settings</h2>
-          <p className="text-secondary mb-4">Configuration options for the Mentora platform.</p>
-          <div className="space-y-4">
-            <div className="flex items-center justify-between p-4 border border-[#8A9294]/20 rounded">
-              <div>
-                <h3 className="text-sm font-medium text-[#E0C19D]">Site Name</h3>
-                <p className="text-xs text-secondary">Mentora</p>
-              </div>
-              <input className="w-48 px-3 py-2 border border-[#8A9294]/20 rounded-md text-sm" value="Mentora" />
+    <main className="min-h-screen bg-surface px-6 py-12 lg:px-10">
+      <div className="mx-auto max-w-2xl">
+        <a href="/admin/dashboard" className="btn-ghost">
+          <span className="material-symbols-outlined text-[15px]">arrow_back</span>
+          Back to dashboard
+        </a>
+
+        <p className="eyebrow mt-10">Workspace</p>
+        <h1 className="mt-4 font-display text-[40px] font-light leading-[1.05] text-on-surface">
+          Settings
+        </h1>
+
+        <section className="panel mt-10 p-7 sm:p-9">
+          <p className="eyebrow">Account</p>
+          <h2 className="mt-3 font-display text-2xl text-on-surface">Change password</h2>
+          <p className="mt-2 text-sm leading-relaxed text-on-surface-variant">
+            Rotate the password you use to sign in. Use at least 8 characters.
+          </p>
+          <div className="hairline my-7" />
+          <ChangePasswordForm />
+        </section>
+
+        <section className="panel mt-6 p-7 sm:p-9">
+          <p className="eyebrow">Environment</p>
+          <dl className="mt-5 grid gap-4 sm:grid-cols-2">
+            <div>
+              <dt className="field-label">Site name</dt>
+              <dd className="text-sm text-on-surface">Mentora</dd>
             </div>
-            <div className="flex items-center justify-between p-4 border border-[#8A9294]/20 rounded">
-              <div>
-                <h3 className="text-sm font-medium text-[#E0C19D]">Environment</h3>
-                <p className="text-xs text-secondary">Production</p>
-              </div>
-              <span className="px-2 py-1 text-xs font-semibold bg-[#E0C19D]/20 text-[#E0C19D] border border-[#E0C19D]/20 rounded">
-                Active
-              </span>
+            <div>
+              <dt className="field-label">Environment</dt>
+              <dd className="text-sm text-on-surface">Production</dd>
             </div>
-          </div>
-        </div>
+          </dl>
+        </section>
       </div>
     </main>
   );
