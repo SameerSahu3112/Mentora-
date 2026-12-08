@@ -21,7 +21,12 @@ async def get_redis() -> redis.Redis | None:
 
     if _redis_client is None:
         try:
-            _redis_client = redis.from_url(settings.REDIS_URL, decode_responses=True)
+            _redis_client = redis.from_url(
+                settings.REDIS_URL,
+                decode_responses=True,
+                socket_connect_timeout=1,
+                socket_timeout=1,
+            )
             await _redis_client.ping()
         except Exception:
             _redis_client = None

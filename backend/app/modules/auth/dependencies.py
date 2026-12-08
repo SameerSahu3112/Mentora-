@@ -9,6 +9,7 @@ from sqlalchemy.orm import selectinload
 
 from app.core.database import get_db
 from app.modules.auth.models import User
+from app.modules.users.models import StudentProfile
 
 
 async def get_current_user(
@@ -49,3 +50,16 @@ async def get_current_user(
         )
 
     return user
+
+
+async def get_current_student(
+    current_user: User = Depends(get_current_user),
+) -> StudentProfile:
+    """Require an authenticated user with a student profile."""
+    profile = current_user.student_profile
+    if profile is None:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Student account required",
+        )
+    return profile

@@ -13,7 +13,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
 from app.core.permissions import require_admin
-from app.core.security import hash_password
+from app.core.rate_limit import check_rate_limit, client_ip
+from app.core.security import hash_password, verify_password
 from app.modules.auth.schemas import (
     StudentSignupRequest,
     StudentSignupResponse,
@@ -21,6 +22,8 @@ from app.modules.auth.schemas import (
     LoginResponse,
     MeResponse,
     LogoutResponse,
+    ChangePasswordRequest,
+    ChangePasswordResponse,
 )
 from app.modules.auth.service import AuthService
 from app.modules.users.schemas import TeacherCreateRequest, TeacherProfileAdminResponse
@@ -34,6 +37,7 @@ router = APIRouter(prefix="/auth", tags=["auth"])
 @router.post("/signup", response_model=StudentSignupResponse, status_code=status.HTTP_201_CREATED)
 async def signup_student(
     data: StudentSignupRequest,
+    request: Request,
     db: AsyncSession = Depends(get_db),
 ):
     """Register a new student.
@@ -41,6 +45,16 @@ async def signup_student(
     Creates user account, student profile, and assigns the student role.
     Generates a unique Student ID. Password is hashed with Argon2id.
     """
+    allowed, _ = await check_rate_limit(
+        f"signup:{client_ip(request)}", max_requests=5, window_seconds=3600
+    )
+    if not allowed:
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail="Too many registrations from this address. Please try again later.",
+            headers={"Retry-After": "3600"},
+        )
+
     try:
         profile = await AuthService.signup_student(db, data)
     except ValueError as exc:
@@ -63,8 +77,26 @@ async def login(
 ):
     """Log in with Student ID or email plus password.
 
-    On success, sets a secure HTTP-only session cookie.
+    On success, sets a secure HTTP-only session cookie. Login attempts are
+    rate limited per client IP and per account identifier to blunt
+    brute-force attacks.
     """
+    ip = client_ip(request)
+    identifier = data.identifier.strip().lower()
+
+    allowed_ip, _ = await check_rate_limit(
+        f"login:ip:{ip}", max_requests=20, window_seconds=300
+    )
+    allowed_account, _ = await check_rate_limit(
+        f"login:acct:{identifier}", max_requests=8, window_seconds=300
+    )
+    if not allowed_ip or not allowed_account:
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail="Too many login attempts. Please wait a few minutes and try again.",
+            headers={"Retry-After": "300"},
+        )
+
     user = await AuthService.authenticate(db, data.identifier, data.password)
     if user is None:
         raise HTTPException(
@@ -83,6 +115,36 @@ async def login(
             "is_active": user.is_active,
         },
     )
+
+
+@router.post("/change-password", response_model=ChangePasswordResponse)
+async def change_password(
+    data: ChangePasswordRequest,
+    current_user: User = Depends(get_authenticated_user),
+    db: AsyncSession = Depends(get_db),
+):
+    """Change the password for the signed-in account.
+
+    Requires the current password. Other active sessions are not revoked
+    because sessions are stateless signed cookies; the user should sign out
+    on shared devices.
+    """
+    if not verify_password(data.current_password, current_user.password_hash):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Current password is incorrect",
+        )
+
+    if data.current_password == data.new_password:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="New password must be different from the current password",
+        )
+
+    current_user.password_hash = hash_password(data.new_password)
+    await db.commit()
+
+    return ChangePasswordResponse()
 
 
 @router.post("/logout", response_model=LogoutResponse)

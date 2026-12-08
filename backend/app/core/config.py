@@ -20,6 +20,8 @@ class Settings(BaseSettings):
     APP_NAME: str = "Mentora"
     ENVIRONMENT: str = "development"
     DEBUG: bool = False
+    # Interactive API docs are disabled in production unless explicitly enabled.
+    DOCS_ENABLED: bool = False
 
     # Database (PostgreSQL)
     DATABASE_URL: str = "postgresql+asyncpg://mentora:mentora@localhost:5432/mentora"

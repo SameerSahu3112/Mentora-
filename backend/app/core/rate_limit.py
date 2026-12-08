@@ -2,10 +2,19 @@
 
 Phase 10: Hardening and deployment
 - Rate-limit login and abuse-prone endpoints
-- Uses Redis as the backing store with graceful degradation
+- Uses Redis as the shared backing store when configured
+- Falls back to an in-process sliding window so limits still apply when
+  Redis is not provisioned (single-instance deployments)
 """
 
-from app.core.redis import redis_get, redis_set
+import time
+from collections import defaultdict
+
+from app.core.redis import get_redis
+
+# key -> list of monotonic timestamps of accepted requests
+_local_windows: dict[str, list[float]] = defaultdict(list)
+_MAX_TRACKED_KEYS = 10_000
 
 
 async def check_rate_limit(
@@ -13,21 +22,52 @@ async def check_rate_limit(
 ) -> tuple[bool, int]:
     """Check if a request is within the rate limit.
 
-    Returns (allowed, remaining_requests).
-    If Redis is unavailable, allows the request (degraded mode).
+    Returns ``(allowed, remaining_requests)``.
+
+    Redis is used when available so limits are shared across processes. When
+    it is not configured or unreachable, a per-process sliding window is used,
+    which still blocks brute-force attempts against a single instance.
     """
-    try:
-        current = await redis_get(key)
-        current_count = int(current) if current else 0
+    client = await get_redis()
+    if client is not None:
+        try:
+            current = await client.incr(key)
+            if current == 1:
+                await client.expire(key, window_seconds)
+            if current > max_requests:
+                return False, 0
+            return True, max_requests - current
+        except Exception:
+            # Redis error — degrade to the in-process limiter below.
+            pass
 
-        if current_count >= max_requests:
-            return False, 0
+    now = time.monotonic()
+    window_start = now - window_seconds
+    hits = [ts for ts in _local_windows[key] if ts > window_start]
 
-        # Increment counter
-        new_count = current_count + 1
-        await redis_set(key, str(new_count), ex=window_seconds)
+    if len(hits) >= max_requests:
+        _local_windows[key] = hits
+        return False, 0
 
-        return True, max_requests - new_count
-    except Exception:
-        # Redis unavailable — allow request in degraded mode
-        return True, max_requests
+    hits.append(now)
+    _local_windows[key] = hits
+
+    # Keep memory bounded on long-running processes.
+    if len(_local_windows) > _MAX_TRACKED_KEYS:
+        for old_key in [k for k, v in _local_windows.items() if not v]:
+            _local_windows.pop(old_key, None)
+
+    return True, max_requests - len(hits)
+
+
+def client_ip(request) -> str:
+    """Best-effort client IP behind Vercel/Render/Cloudflare proxies."""
+    forwarded = request.headers.get("x-forwarded-for")
+    if forwarded:
+        return forwarded.split(",")[0].strip()
+    real_ip = request.headers.get("x-real-ip")
+    if real_ip:
+        return real_ip.strip()
+    if request.client and request.client.host:
+        return request.client.host
+    return "unknown"

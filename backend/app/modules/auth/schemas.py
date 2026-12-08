@@ -77,3 +77,14 @@ class LogoutResponse(BaseModel):
     """Logout response."""
 
     message: str = "Logged out successfully"
+
+
+class ChangePasswordRequest(BaseModel):
+    """Change the password of the currently authenticated user."""
+
+    current_password: str = Field(..., min_length=1)
+    new_password: str = Field(..., min_length=8, max_length=128)
+
+
+class ChangePasswordResponse(BaseModel):
+    message: str = "Password updated successfully"

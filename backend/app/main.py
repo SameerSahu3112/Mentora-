@@ -37,13 +37,16 @@ def create_app() -> FastAPI:
             "Production requires a SECRET_KEY with at least 32 characters."
         )
 
+    is_production = settings.ENVIRONMENT.lower() == "production"
+    docs_enabled = settings.DOCS_ENABLED or not is_production
+
     app = FastAPI(
         title="Mentora API",
         description="JEE preparation platform API",
         version="0.1.0",
-        docs_url="/api/v1/docs",
-        openapi_url="/api/v1/openapi.json",
-        redoc_url="/api/v1/redoc",
+        docs_url="/api/v1/docs" if docs_enabled else None,
+        openapi_url="/api/v1/openapi.json" if docs_enabled else None,
+        redoc_url="/api/v1/redoc" if docs_enabled else None,
     )
 
     # ------------------------------------------------------------------

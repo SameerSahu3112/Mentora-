@@ -28,7 +28,12 @@ def test_api_root():
     assert data["name"] == "Mentora API"
 
 
-def test_openapi_docs_available():
-    """OpenAPI docs should be served at /api/v1/docs."""
+def test_openapi_docs_access_controlled():
+    """Interactive docs are served except in production (unless enabled)."""
+    from app.core.config import settings
+
     response = client.get("/api/v1/docs")
-    assert response.status_code == 200
+    if settings.ENVIRONMENT.lower() == "production" and not settings.DOCS_ENABLED:
+        assert response.status_code == 404
+    else:
+        assert response.status_code == 200
