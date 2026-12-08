@@ -11,7 +11,12 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, status, Query
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from datetime import date
+
 from app.core.database import get_db
+from app.modules.auth.dependencies import get_current_student
+from app.modules.enrollments.service import EnrollmentService
+from app.modules.users.models import StudentProfile
 from app.modules.resources.models import Module, Chapter, Resource, ResourceDeletionRequest
 from app.modules.resources.schemas import (
     ModuleCreate, ModuleUpdate, ModuleResponse,
@@ -85,43 +90,92 @@ async def student_list_resources(
     batch_id: UUID | None = Query(None),
     module_id: UUID | None = Query(None),
     chapter_id: UUID | None = Query(None),
+    student: StudentProfile = Depends(get_current_student),
     db: AsyncSession = Depends(get_db),
 ):
-    """List published resources accessible via active enrollments.
+    """List published resources accessible via the student's active enrollments."""
+    today = date.today()
+    enrollments = [
+        e
+        for e in await EnrollmentService.list_student_enrollments(db, student.id)
+        if e.status == "active" and e.access_until >= today
+    ]
 
-    Phase 6: student_profile_id comes from session/auth middleware.
-    Placeholder: returns all published resources for now.
-    """
-    resources = await ResourceService.list_resources(
-        db, course_id=course_id, batch_id=batch_id,
-        module_id=module_id, chapter_id=chapter_id,
-        published_only=True,
-    )
-    return resources
+    course_ids = {e.course_id for e in enrollments}
+    batch_ids = {e.batch_id for e in enrollments if e.batch_id is not None}
+
+    if course_id is not None:
+        if course_id not in course_ids:
+            return []
+        course_ids = {course_id}
+    if batch_id is not None:
+        if batch_id not in batch_ids:
+            return []
+        batch_ids = {batch_id}
+
+    seen: dict[UUID, Resource] = {}
+    for cid in course_ids:
+        items = await ResourceService.list_resources(
+            db,
+            course_id=cid,
+            batch_id=batch_id,
+            module_id=module_id,
+            chapter_id=chapter_id,
+            published_only=True,
+        )
+        for item in items:
+            # Batch-restricted resources require an enrollment in that batch.
+            if item.batch_id is not None and item.batch_id not in batch_ids:
+                continue
+            seen[item.id] = item
+
+    return list(seen.values())
 
 
 @router.get("/student/resources/{resource_id}", response_model=ResourcePublic)
 async def student_get_resource(
     resource_id: UUID,
+    student: StudentProfile = Depends(get_current_student),
     db: AsyncSession = Depends(get_db),
 ):
     """Get a single published resource (access gated by enrollment)."""
-    raise HTTPException(
-        status_code=status.HTTP_501_NOT_IMPLEMENTED,
-        detail="Session-based student identification pending auth middleware",
+    allowed = await ResourceService.check_student_resource_access(
+        db, student.id, resource_id
     )
+    if not allowed:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Resource not found",
+        )
+    return await ResourceService.get_resource(db, resource_id)
 
 
 @router.get("/student/resources/{resource_id}/download-url")
 async def student_get_download_url(
     resource_id: UUID,
+    student: StudentProfile = Depends(get_current_student),
     db: AsyncSession = Depends(get_db),
 ):
-    """Get a signed download URL for a resource (access gated by enrollment)."""
-    raise HTTPException(
-        status_code=status.HTTP_501_NOT_IMPLEMENTED,
-        detail="Session-based student identification pending auth middleware",
+    """Get a download URL for a resource (access gated by enrollment)."""
+    allowed = await ResourceService.check_student_resource_access(
+        db, student.id, resource_id
     )
+    if not allowed:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Resource not found",
+        )
+
+    resource = await ResourceService.get_resource(db, resource_id)
+    url = resource.file_url if resource else None
+    if not url and resource is not None:
+        url = resource.external_url
+    if not url:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="No file is attached to this resource",
+        )
+    return {"url": url}
 
 
 # ------------------------------------------------------------------

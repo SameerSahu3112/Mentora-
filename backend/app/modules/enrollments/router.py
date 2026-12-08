@@ -13,6 +13,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from datetime import date
 
 from app.core.database import get_db
+from app.modules.auth.dependencies import get_current_student
+from app.modules.users.models import StudentProfile
 from app.modules.enrollments.models import Enrollment, Payment, BatchTransferRequest
 from app.modules.enrollments.schemas import (
     EnrollmentResponse,
@@ -38,25 +40,27 @@ router = APIRouter(prefix="/enrollments", tags=["enrollments"])
 
 @router.get("/student/enrollments", response_model=list[EnrollmentResponse])
 async def student_list_enrollments(
+    student: StudentProfile = Depends(get_current_student),
     db: AsyncSession = Depends(get_db),
 ):
     """List the current student's enrollments (includes expired history)."""
-    raise HTTPException(
-        status_code=status.HTTP_501_NOT_IMPLEMENTED,
-        detail="Session-based student identification pending auth middleware",
-    )
+    return await EnrollmentService.list_student_enrollments(db, student.id)
 
 
 @router.get("/student/enrollments/{enrollment_id}", response_model=EnrollmentResponse)
 async def student_get_enrollment(
     enrollment_id: UUID,
+    student: StudentProfile = Depends(get_current_student),
     db: AsyncSession = Depends(get_db),
 ):
-    """Get a single enrollment detail."""
-    raise HTTPException(
-        status_code=status.HTTP_501_NOT_IMPLEMENTED,
-        detail="Session-based student identification pending auth middleware",
-    )
+    """Get a single enrollment detail (only the student's own records)."""
+    enrollment = await EnrollmentService.get_enrollment(db, enrollment_id)
+    if enrollment is None or enrollment.student_profile_id != student.id:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Enrollment not found",
+        )
+    return enrollment
 
 
 # ---------------------------------------------------------------------------
