@@ -9,7 +9,7 @@ export default function AdminResources() {
   const API_URL = '/api/v1';
 
   useEffect(() => {
-    fetch(`${API_URL}/admin/resources`, {
+    fetch(`${API_URL}/resources/admin/resources`, {
       credentials: 'include',
     })
       .then((res) => res.json())

@@ -9,7 +9,7 @@ export default function AdminPayments() {
   const API_URL = '/api/v1';
 
   useEffect(() => {
-    fetch(`${API_URL}/admin/payments`, {
+    fetch(`${API_URL}/enrollments/admin/payments`, {
       credentials: 'include',
     })
       .then((res) => res.json())
@@ -19,7 +19,7 @@ export default function AdminPayments() {
   }, []);
 
   const statusColors = {
-    pending_payment: 'bg-desert-sand-light text-desert-sand-dark border border-desert-sand-border',
+    pending_payment: 'bg-secondary-container/40 text-secondary border border-secondary/40',
     verified: 'bg-primary-container/40 text-primary border border-primary/40',
     rejected: 'bg-error-light text-error border border-error',
     cancelled: 'bg-border-color text-secondary border border-border-color',

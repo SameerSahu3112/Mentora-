@@ -36,7 +36,7 @@ export default function TeacherResources() {
 
         {resources.length === 0 ? (
           <div className="bg-[#082326] p-8 rounded-lg shadow-sm border border-[#8A9294]/20 text-center">
-            <p className="text-muted">No resources yet.</p>
+            <p className="text-on-surface-variant">No resources yet.</p>
           </div>
         ) : (
           <div className="space-y-3">

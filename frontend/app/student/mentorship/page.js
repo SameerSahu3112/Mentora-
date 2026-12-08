@@ -10,20 +10,43 @@ export default function MentorshipPage() {
   const API_URL = '/api/v1';
 
   useEffect(() => {
-    fetch(`${API_URL}/mentorship/sessions/upcoming/placeholder-batch-id`, {
-      credentials: 'include',
-    })
-      .then((res) => res.json())
-      .then((data) => setSessions(Array.isArray(data) ? data : []))
-      .catch(() => setSessions([]));
+    let cancelled = false;
 
-    fetch(`${API_URL}/mentorship/bookings`, {
-      credentials: 'include',
-    })
-      .then((res) => res.json())
-      .then((data) => setBookings(Array.isArray(data) ? data : []))
-      .catch(() => setBookings([]))
-      .finally(() => setLoading(false));
+    (async () => {
+      try {
+        const [enrollmentRes, bookingRes] = await Promise.all([
+          fetch(`${API_URL}/enrollments/student/enrollments`, { credentials: 'include' }),
+          fetch(`${API_URL}/mentorship/bookings`, { credentials: 'include' }),
+        ]);
+
+        const enrollments = enrollmentRes.ok ? await enrollmentRes.json() : [];
+        const bookings = bookingRes.ok ? await bookingRes.json() : [];
+        if (cancelled) return;
+
+        setBookings(Array.isArray(bookings) ? bookings : []);
+
+        const list = Array.isArray(enrollments) ? enrollments : [];
+        const active = list.find((item) => item.status === 'active') || list[0];
+        if (active?.batch_id) {
+          const sessionRes = await fetch(`${API_URL}/mentorship/sessions/upcoming/${active.batch_id}`, {
+            credentials: 'include',
+          });
+          const sessions = sessionRes.ok ? await sessionRes.json() : [];
+          if (!cancelled) setSessions(Array.isArray(sessions) ? sessions : []);
+        }
+      } catch {
+        if (!cancelled) {
+          setSessions([]);
+          setBookings([]);
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   if (loading) {
@@ -44,7 +67,7 @@ export default function MentorshipPage() {
         <div className="mb-8">
           <h2 className="text-xl font-semibold text-[#E0C19D] mb-4">Weekly Batch Sessions</h2>
           {sessions.length === 0 ? (
-            <p className="text-muted">No upcoming weekly sessions.</p>
+            <p className="text-on-surface-variant">No upcoming weekly sessions.</p>
           ) : (
             <div className="space-y-3">
               {sessions.map((session) => (
@@ -52,7 +75,7 @@ export default function MentorshipPage() {
                   <p className="text-sm font-medium text-[#E0C19D]">
                     {session.session_date} at {new Date(session.start_time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                   </p>
-                  <span className="text-xs font-semibold px-2 py-1 bg-desert-sand-light text-desert-sand-dark border border-desert-sand-border rounded">
+                  <span className="text-xs font-semibold px-2 py-1 bg-secondary-container/40 text-secondary border border-secondary/40 rounded">
                     {session.status}
                   </span>
                 </div>
@@ -64,7 +87,7 @@ export default function MentorshipPage() {
         <div>
           <h2 className="text-xl font-bold text-[#E0C19D] mb-4">One-to-One Bookings</h2>
           {bookings.length === 0 ? (
-            <p className="text-muted">No bookings yet.</p>
+            <p className="text-on-surface-variant">No bookings yet.</p>
           ) : (
             <div className="space-y-3">
               {bookings.map((booking) => (

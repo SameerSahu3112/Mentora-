@@ -9,7 +9,7 @@ export default function ResourcesPage() {
   const API_URL = '/api/v1';
 
   useEffect(() => {
-    fetch(`${API_URL}/student/resources`, {
+    fetch(`${API_URL}/resources/student/resources`, {
       credentials: 'include',
     })
       .then((res) => res.json())
@@ -43,7 +43,7 @@ export default function ResourcesPage() {
 
         {resources.length === 0 ? (
           <div className="bg-[#082326] p-8 rounded-lg shadow-sm border border-[#8A9294]/20 text-center">
-            <p className="text-muted">No resources available yet.</p>
+            <p className="text-on-surface-variant">No resources available yet.</p>
           </div>
         ) : (
           <div className="grid md:grid-cols-3 gap-4">
@@ -52,7 +52,7 @@ export default function ResourcesPage() {
                 <div className="text-2xl mb-2">{typeIcons[resource.type] || '📄'}</div>
                 <h3 className="text-lg font-semibold text-[#E0C19D]">{resource.title}</h3>
                 <p className="text-secondary text-sm mt-1">{resource.description || 'No description'}</p>
-                <span className="inline-block mt-2 text-xs font-semibold px-2 py-1 bg-desert-sand-light text-desert-sand-dark border border-desert-sand-border rounded">
+                <span className="inline-block mt-2 text-xs font-semibold px-2 py-1 bg-secondary-container/40 text-secondary border border-secondary/40 rounded">
                   {resource.type.replace('_', ' ')}
                 </span>
               </div>

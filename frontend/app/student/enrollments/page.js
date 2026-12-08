@@ -19,7 +19,7 @@ export default function EnrollmentsPage() {
   }, []);
 
   const statusColors = {
-    pending_payment: 'bg-desert-sand-light text-desert-sand-dark border border-desert-sand-border',
+    pending_payment: 'bg-secondary-container/40 text-secondary border border-secondary/40',
     active: 'bg-primary-container/40 text-primary border border-primary/40',
     expired: 'bg-error-light text-error border border-error',
     cancelled: 'bg-border-color text-secondary border border-border-color',
@@ -42,7 +42,7 @@ export default function EnrollmentsPage() {
 
         {enrollments.length === 0 ? (
           <div className="bg-[#082326] p-8 rounded-lg shadow-sm border border-[#8A9294]/20 text-center">
-            <p className="text-muted">No enrollments yet.</p>
+            <p className="text-on-surface-variant">No enrollments yet.</p>
             <Link href="/courses" className="mt-4 inline-block text-[#E0C19D] font-medium hover:text-[#FEDDB7] transition-colors">
               Browse Courses
             </Link>

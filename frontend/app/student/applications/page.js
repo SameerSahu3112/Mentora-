@@ -9,7 +9,7 @@ export default function ApplicationsPage() {
   const API_URL = '/api/v1';
 
   useEffect(() => {
-    fetch(`${API_URL}/student/applications`, { credentials: 'include' })
+    fetch(`${API_URL}/applications/student/applications`, { credentials: 'include' })
       .then((res) => res.json())
       .then((data) => setApplications(Array.isArray(data) ? data : []))
       .catch(() => setApplications([]))
@@ -17,7 +17,7 @@ export default function ApplicationsPage() {
   }, []);
 
   const statusColors = {
-    pending: 'bg-desert-sand-light text-desert-sand-dark border border-desert-sand-border',
+    pending: 'bg-secondary-container/40 text-secondary border border-secondary/40',
     approved: 'bg-primary-container/40 text-primary border border-primary/40',
     rejected: 'bg-error-light text-error border border-error',
     cancelled: 'bg-border-color text-secondary border border-border-color',
@@ -39,7 +39,7 @@ export default function ApplicationsPage() {
 
         {applications.length === 0 ? (
           <div className="bg-[#082326] p-8 rounded-lg shadow-sm border border-[#8A9294]/20 text-center">
-            <p className="text-muted">No applications yet.</p>
+            <p className="text-on-surface-variant">No applications yet.</p>
             <Link href="/courses" className="mt-4 inline-block text-[#E0C19D] font-medium hover:text-[#FEDDB7] transition-colors">
               Browse Courses
             </Link>
@@ -59,15 +59,15 @@ export default function ApplicationsPage() {
                 </div>
                 <div className="mt-3 grid md:grid-cols-4 gap-2 text-sm text-secondary">
                   <div>
-                    <span className="block text-xs font-medium text-muted">Applied</span>
+                    <span className="block text-xs font-medium text-on-surface-variant">Applied</span>
                     <span className="block">{new Date(app.applied_at).toLocaleDateString()}</span>
                   </div>
                   <div>
-                    <span className="block text-xs font-medium text-muted">Intro Call</span>
+                    <span className="block text-xs font-medium text-on-surface-variant">Intro Call</span>
                     <span className="block text-[#E0C19D]">{app.intro_status}</span>
                   </div>
                   <div>
-                    <span className="block text-xs font-medium text-muted">Deadline</span>
+                    <span className="block text-xs font-medium text-on-surface-variant">Deadline</span>
                     <span className="block">{new Date(app.intro_deadline_at).toLocaleDateString()}</span>
                   </div>
                 </div>

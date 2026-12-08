@@ -38,7 +38,7 @@ export default function ProfilePage() {
             </div>
             <div>
               <h2 className="text-xl font-bold text-[#E0C19D]">{profile?.full_name || 'Student'}</h2>
-              <p className="text-desert-sand-dark font-medium">Student ID: {profile?.student_id || 'N/A'}</p>
+              <p className="text-secondary font-medium">Student ID: {profile?.student_id || 'N/A'}</p>
             </div>
           </div>
 

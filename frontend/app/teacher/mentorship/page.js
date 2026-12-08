@@ -17,7 +17,7 @@ export default function TeacherMentorship() {
   }, []);
 
   const statusColors = {
-    requested: 'bg-desert-sand-light text-desert-sand-dark border border-desert-sand-border',
+    requested: 'bg-secondary-container/40 text-secondary border border-secondary/40',
     approved: 'bg-primary-container/40 text-primary border border-primary/40',
     rejected: 'bg-error-light text-error border border-error',
     cancelled: 'bg-border-color text-secondary border border-border-color',
@@ -40,7 +40,7 @@ export default function TeacherMentorship() {
 
         {bookings.length === 0 ? (
           <div className="bg-[#082326] p-8 rounded-lg shadow-sm border border-[#8A9294]/20 text-center">
-            <p className="text-muted">No bookings yet.</p>
+            <p className="text-on-surface-variant">No bookings yet.</p>
           </div>
         ) : (
           <div className="space-y-3">

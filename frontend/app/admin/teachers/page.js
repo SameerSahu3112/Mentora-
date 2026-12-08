@@ -9,7 +9,7 @@ export default function AdminTeachers() {
   const API_URL = '/api/v1';
 
   useEffect(() => {
-    fetch(`${API_URL}/admin/teachers`, { credentials: 'include' })
+    fetch(`${API_URL}/users/admin/teachers`, { credentials: 'include' })
       .then((res) => res.json())
       .then((data) => setTeachers(Array.isArray(data) ? data : []))
       .catch(() => setTeachers([]))

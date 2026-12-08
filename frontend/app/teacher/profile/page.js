@@ -39,7 +39,7 @@ export default function TeacherProfile() {
             <div className="w-16 h-16 bg-[#E0C19D]/20 rounded-full flex items-center justify-center text-[#E0C19D] text-xl font-bold">{teacher?.full_name ? teacher.full_name.charAt(0) : 'T'}</div>
             <div>
               <h2 className="text-xl font-bold text-[#E0C19D]">{teacher?.full_name || 'Teacher'}</h2>
-              <p className="text-desert-sand-dark font-medium">Teacher</p>
+              <p className="text-secondary font-medium">Teacher</p>
             </div>
           </div>
 

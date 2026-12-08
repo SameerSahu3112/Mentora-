@@ -9,7 +9,7 @@ export default function AdminApplications() {
   const API_URL = '/api/v1';
 
   useEffect(() => {
-    fetch(`${API_URL}/admin/applications`, {
+    fetch(`${API_URL}/applications/admin/applications`, {
       credentials: 'include',
     })
       .then((res) => res.json())
@@ -19,7 +19,7 @@ export default function AdminApplications() {
   }, []);
 
   const statusColors = {
-    pending: 'bg-desert-sand-light text-desert-sand-dark border border-desert-sand-border',
+    pending: 'bg-secondary-container/40 text-secondary border border-secondary/40',
     approved: 'bg-primary-container/40 text-primary border border-primary/40',
     rejected: 'bg-error-light text-error border border-error',
     cancelled: 'bg-border-color text-secondary border border-border-color',

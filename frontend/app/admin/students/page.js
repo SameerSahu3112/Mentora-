@@ -9,7 +9,7 @@ export default function AdminStudents() {
   const API_URL = '/api/v1';
 
   useEffect(() => {
-    fetch(`${API_URL}/admin/users/`, { credentials: 'include' })
+    fetch(`${API_URL}/users/admin/students`, { credentials: 'include' })
       .then((res) => res.json())
       .then((data) => setStudents(Array.isArray(data) ? data : []))
       .catch(() => setStudents([]))

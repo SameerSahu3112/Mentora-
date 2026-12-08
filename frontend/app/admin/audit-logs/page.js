@@ -9,7 +9,7 @@ export default function AdminAuditLogs() {
   const API_URL = '/api/v1';
 
   useEffect(() => {
-    fetch(`${API_URL}/admin/audit-logs`, {
+    fetch(`${API_URL}/approvals/audit-logs`, {
       credentials: 'include',
     })
       .then((res) => res.json())

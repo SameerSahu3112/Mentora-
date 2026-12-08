@@ -31,7 +31,7 @@ export default function TeacherBatches() {
         <h1 className="text-2xl font-bold text-[#E0C19D] mb-6">Assigned Batches</h1>
         {batches.length === 0 ? (
           <div className="bg-[#082326] p-8 rounded-lg shadow-sm border border-[#8A9294]/20 text-center">
-            <p className="text-muted">No batches assigned to you.</p>
+            <p className="text-on-surface-variant">No batches assigned to you.</p>
           </div>
         ) : (
           <div className="space-y-4">
@@ -47,9 +47,9 @@ export default function TeacherBatches() {
                   </span>
                 </div>
                 <div className="mt-3 text-sm text-secondary grid md:grid-cols-3 gap-2">
-                  <div><span className="block text-xs font-medium text-muted">Start</span><span className="block">{batch.start_date}</span></div>
-                  <div><span className="block text-xs font-medium text-muted">End</span><span className="block">{batch.endDate}</span></div>
-                  <div><span className="block text-xs font-medium text-muted">Capacity</span><span className="block">{batch.capacity}</span></div>
+                  <div><span className="block text-xs font-medium text-on-surface-variant">Start</span><span className="block">{batch.start_date}</span></div>
+                  <div><span className="block text-xs font-medium text-on-surface-variant">End</span><span className="block">{batch.endDate}</span></div>
+                  <div><span className="block text-xs font-medium text-on-surface-variant">Capacity</span><span className="block">{batch.capacity}</span></div>
                 </div>
               </div>
             ))}
