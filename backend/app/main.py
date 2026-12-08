@@ -37,8 +37,7 @@ def create_app() -> FastAPI:
             "Production requires a SECRET_KEY with at least 32 characters."
         )
 
-    is_production = settings.ENVIRONMENT.lower() == "production"
-    docs_enabled = settings.DOCS_ENABLED or not is_production
+    docs_enabled = settings.DOCS_ENABLED or not settings.is_production
 
     app = FastAPI(
         title="Mentora API",
@@ -58,7 +57,7 @@ def create_app() -> FastAPI:
         session_cookie="session_token",
         max_age=settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60,
         same_site="lax",
-        https_only=settings.ENVIRONMENT.lower() == "production",
+        https_only=settings.is_production,
     )
 
     cors_origins = get_cors_origins()

@@ -5,6 +5,7 @@ Phase 1: Project Foundation
 - All secrets must come from environment variables; never hard-coded
 """
 
+import os
 from functools import lru_cache
 from typing import Any
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
@@ -42,6 +43,18 @@ class Settings(BaseSettings):
     ARGON2_TIME_COST: int = 3
     ARGON2_MEMORY_COST: int = 65536
     ARGON2_PARALLELISM: int = 4
+
+    @property
+    def is_production(self) -> bool:
+        """True when serving a real deployment.
+
+        Render injects RENDER/RENDER_SERVICE_ID; treat it as production even if
+        ENVIRONMENT was not set explicitly, so cookies are Secure and API docs
+        stay private.
+        """
+        if self.ENVIRONMENT.lower() == "production":
+            return True
+        return bool(os.getenv("RENDER") or os.getenv("RENDER_SERVICE_ID"))
 
     @field_validator("DEBUG", mode="before")
     @classmethod
