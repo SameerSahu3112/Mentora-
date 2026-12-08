@@ -46,7 +46,7 @@ async def signup_student(
     Generates a unique Student ID. Password is hashed with Argon2id.
     """
     allowed, _ = await check_rate_limit(
-        f"signup:{client_ip(request)}", max_requests=5, window_seconds=3600
+        f"signup:{client_ip(request)}", max_requests=10, window_seconds=3600
     )
     if not allowed:
         raise HTTPException(
@@ -85,7 +85,7 @@ async def login(
     identifier = data.identifier.strip().lower()
 
     allowed_ip, _ = await check_rate_limit(
-        f"login:ip:{ip}", max_requests=20, window_seconds=300
+        f"login:ip:{ip}", max_requests=50, window_seconds=300
     )
     allowed_account, _ = await check_rate_limit(
         f"login:acct:{identifier}", max_requests=8, window_seconds=300
