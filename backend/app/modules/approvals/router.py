@@ -75,6 +75,39 @@ async def list_pending_approvals(
     return await ApprovalService.list_pending_approvals(db)
 
 
+# ------------------------------------------------------------------
+# Critical Action Registry
+# ------------------------------------------------------------------
+
+@router.get("/critical-actions", response_model=CriticalActionList)
+async def list_critical_actions():
+    """Return the list of critical actions requiring two-Admin approval."""
+    actions = await ApprovalService.get_critical_actions()
+    return CriticalActionList(
+        actions=[CriticalActionConfig(**a) for a in actions]
+    )
+
+
+# ------------------------------------------------------------------
+# Audit Log Routes
+# ------------------------------------------------------------------
+
+@router.get("/audit-logs", response_model=list[AuditLogResponse])
+async def list_audit_logs(
+    actor_user_id: UUID | None = Query(None),
+    action: str | None = Query(None),
+    entity_type: str | None = Query(None),
+    limit: int = Query(100, ge=1, le=1000),
+    offset: int = Query(0, ge=0),
+    db: AsyncSession = Depends(get_db),
+):
+    """List audit logs with optional filters."""
+    return await AuditService.list_audit_logs(
+        db, actor_user_id=actor_user_id, action=action,
+        entity_type=entity_type, limit=limit, offset=offset
+    )
+
+
 @router.get("/{request_id}", response_model=AdminApprovalRequestResponse)
 async def get_approval_request(
     request_id: UUID,
@@ -163,36 +196,3 @@ async def reject_approval(
         return request
     except ValueError as exc:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc))
-
-
-# ------------------------------------------------------------------
-# Critical Action Registry
-# ------------------------------------------------------------------
-
-@router.get("/critical-actions", response_model=CriticalActionList)
-async def list_critical_actions():
-    """Return the list of critical actions requiring two-Admin approval."""
-    actions = await ApprovalService.get_critical_actions()
-    return CriticalActionList(
-        actions=[CriticalActionConfig(**a) for a in actions]
-    )
-
-
-# ------------------------------------------------------------------
-# Audit Log Routes
-# ------------------------------------------------------------------
-
-@router.get("/audit-logs", response_model=list[AuditLogResponse])
-async def list_audit_logs(
-    actor_user_id: UUID | None = Query(None),
-    action: str | None = Query(None),
-    entity_type: str | None = Query(None),
-    limit: int = Query(100, ge=1, le=1000),
-    offset: int = Query(0, ge=0),
-    db: AsyncSession = Depends(get_db),
-):
-    """List audit logs with optional filters."""
-    return await AuditService.list_audit_logs(
-        db, actor_user_id=actor_user_id, action=action,
-        entity_type=entity_type, limit=limit, offset=offset
-    )
