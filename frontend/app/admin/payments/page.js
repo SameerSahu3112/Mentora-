@@ -13,7 +13,7 @@ export default function AdminPayments() {
       credentials: 'include',
     })
       .then((res) => res.json())
-      .then((data) => setPayments(data || []))
+      .then((data) => setPayments(Array.isArray(data) ? data : []))
       .catch(() => setPayments([]))
       .finally(() => setLoading(false));
   }, []);
@@ -23,7 +23,7 @@ export default function AdminPayments() {
     verified: 'bg-abyss-teal-light text-abyss-teal border border-abyss-teal',
     rejected: 'bg-error-light text-error border border-error',
     cancelled: 'bg-border-color text-secondary border border-border-color',
-    approved: 'bg-[#E9C46A]/20 text-[#D4A357] border border-[#E9C46A]/50',
+    approved: 'bg-[#E0C19D]/20 text-[#FEDDB7] border border-[#E0C19D]/50',
   };
 
   if (loading) {
@@ -37,13 +37,13 @@ export default function AdminPayments() {
   return (
     <main className="min-h-screen bg-[#001719] p-6">
       <div className="max-w-7xl mx-auto">
-        <nav className="mb-6"><a href="/admin/dashboard" className="text-[#0F4C5C] hover:text-[#0F4C5C] text-sm font-medium">← Back to Dashboard</a></nav>
-        <h1 className="text-2xl font-bold text-[#0F4C5C] mb-6">Payments</h1>
-        <div className="bg-[#082326] rounded-lg shadow-sm border border-[#8a9294]/20 overflow-hidden">
+        <nav className="mb-6"><a href="/admin/dashboard" className="text-[#E0C19D] hover:text-[#E0C19D] text-sm font-medium">← Back to Dashboard</a></nav>
+        <h1 className="text-2xl font-bold text-[#E0C19D] mb-6">Payments</h1>
+        <div className="bg-[#082326] rounded-lg shadow-sm border border-[#8A9294]/20 overflow-x-auto">
           <table className="w-full text-left">
             <thead>
-              <tr className="bg-[#082326]/50 border-b border-[#8a9294]/20">
-                <th className="px-4 py-3 text-xs font-semibold text-[#0F4C5C] uppercase">Student</th>
+              <tr className="bg-[#082326]/50 border-b border-[#8A9294]/20">
+                <th className="px-4 py-3 text-xs font-semibold text-[#E0C19D] uppercase">Student</th>
                 <th className="px-4 py-3 text-xs font-semibold text-abyss-teal uppercase">Course</th>
                 <th className="px-4 py-3 text-xs font-semibold text-abyss-teal uppercase">Batch</th>
                 <th className="px-4 py-3 text-xs font-semibold text-abyss-teal uppercase">Amount</th>
@@ -57,15 +57,15 @@ export default function AdminPayments() {
                 <tr><td colSpan="7" className="px-4 py-6 text-center text-secondary">No payments found.</td></tr>
               ) : null}
               {payments.map((payment) => (
-                <tr key={payment.id} className="border-b border-[#8a9294]/20 hover:bg-[#082326]/50">
+                <tr key={payment.id} className="border-b border-[#8A9294]/20 hover:bg-[#082326]/50">
                   <td className="px-4 py-3 text-sm text-secondary">{payment.student_profile_id || 'N/A'}</td>
                   <td className="px-4 py-3 text-sm text-secondary">{payment.course_id || 'N/A'}</td>
                   <td className="px-4 py-3 text-sm text-secondary">{payment.batch_id || 'N/A'}</td>
                   <td className="px-4 py-3 text-sm text-secondary">₹{payment.final_amount}</td>
-                  <td className="px-4 py-3 text-sm"><span className={`px-2 py-1 text-xs font-semibold rounded ${statusColors[payment.status] || 'bg-[#E9C46A]/20 text-[#E9C46A] border border-[#8a9294]'}`}>{payment.status}</span></td>
+                  <td className="px-4 py-3 text-sm"><span className={`px-2 py-1 text-xs font-semibold rounded ${statusColors[payment.status] || 'bg-[#E0C19D]/20 text-[#E0C19D] border border-[#8A9294]'}`}>{payment.status}</span></td>
                   <td className="px-4 py-3 text-sm text-secondary">{new Date(payment.payment_date).toLocaleDateString()}</td>
                   <td className="px-4 py-3 text-sm">
-                    <button className="text-[#0F4C5C] font-medium text-sm hover:text-[#D4A357] flex items-center gap-1">
+                    <button className="text-[#E0C19D] font-medium text-sm hover:text-[#FEDDB7] flex items-center gap-1">
                       Edit
                       <span className="material-symbols-outlined text-[16px] ml-1">edit</span>
                     </button>

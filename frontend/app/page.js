@@ -1,424 +1,365 @@
-import Link from "next/link";
+import Link from 'next/link';
+import { SiteHeader, SiteFooter } from './components/SiteChrome';
+
+const STEPS = [
+  { label: 'Diagnose', detail: 'Baseline test' },
+  { label: 'Plan', detail: 'Weekly map' },
+  { label: 'Practice', detail: 'Curated sets' },
+  { label: 'Review', detail: '1:1 mentor call' },
+];
+
+const METHOD = [
+  {
+    index: '01',
+    title: 'Diagnose',
+    body: 'A short, honest diagnostic maps what you already know and — more importantly — what you only think you know.',
+  },
+  {
+    index: '02',
+    title: 'Plan',
+    body: 'Your mentor converts the syllabus into a weekly rhythm: chapters, problem sets, and revision windows you can actually keep.',
+  },
+  {
+    index: '03',
+    title: 'Compound',
+    body: 'Weekly batch sessions and personal calls keep the loop tight. Small corrections, repeated, become rank movement.',
+  },
+];
+
+const BATCHES = [
+  {
+    index: '01',
+    name: 'Rise',
+    kicker: 'JEE Main · January',
+    body: 'A focused sprint through the highest-yield JEE Main chapters, built for Classes 11 and 12.',
+    price: '₹299',
+    meta: 'Self-paced + weekly batch',
+  },
+  {
+    index: '02',
+    name: 'Spark',
+    kicker: 'JEE Main · April',
+    body: 'Depth over dashboards. Full-syllabus coverage with structured revision and multi-tier testing.',
+    price: '₹499',
+    meta: 'Classes 12 & droppers',
+  },
+  {
+    index: '03',
+    name: 'Apex',
+    kicker: 'JEE Advanced',
+    body: 'Cross-subject problem archives and mentor-led crucibles for students chasing the top percentile.',
+    price: '₹699',
+    meta: 'By diagnostic call',
+  },
+];
+
+const PROCESS = [
+  ['01', 'Choose a track', 'Review the three programmes and pick the one that matches your target exam.'],
+  ['02', 'Submit details', 'A short application allocates your student ID and reserves a seat.'],
+  ['03', 'Speak with a mentor', 'A 20-minute call maps your syllabus, targets, and weekly rhythm.'],
+  ['04', 'Begin the work', 'Portal access, resources, and your first weekly plan go live.'],
+];
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-surface text-on-surface">
-      <nav className="sticky top-0 z-40 bg-surface/80 backdrop-blur-md border-b border-outline-variant/20">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="flex justify-between h-16 items-center">
-            <div className="flex items-center gap-2">
-              <Link href="/" className="flex items-center gap-2">
-                <span className="text-xl font-display font-bold text-primary">Mentora</span>
-                <span className="text-sm font-semibold text-secondary">.</span>
-              </Link>
-            </div>
-            <div className="hidden lg:flex items-center gap-8 text-sm font-medium text-on-surface-variant">
-              <Link href="/courses" className="hover:text-primary transition-colors">Courses</Link>
-              <Link href="/about" className="hover:text-primary transition-colors">About</Link>
-              <Link href="/contact" className="hover:text-primary transition-colors">Contact</Link>
-            </div>
-            <div className="flex items-center gap-3">
-              <Link href="/auth/login" className="hidden sm:block text-sm font-medium text-surface hover:text-primary transition-colors">Login</Link>
-              <Link href="/auth/signup" className="flex items-center gap-2 px-5 py-2 rounded-xl bg-secondary text-on-secondary font-label-md text-sm font-bold hover:bg-secondary-fixed-dim transition-all shadow-lg shadow-secondary/15 btn-press">
-                Apply Now <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </nav>
+    <main className="min-h-screen bg-surface">
+      <SiteHeader />
 
-      {/* Hero section - design structure only, no data */}
-      <section className="relative w-full pt-12 pb-24 overflow-hidden bg-surface-container-lowest">
-        <div className="absolute inset-0 pointer-events-none opacity-30">
-          <div className="absolute -top-48 -left-48 w-[500px] h-[500px] rounded-full bg-primary-container blur-3xl animate-float" />
-          <div className="absolute top-1/2 right-0 w-[600px] h-[600px] rounded-full bg-secondary-container/20 blur-[120px] animate-gradient" />
+      {/* Hero */}
+      <section className="relative overflow-hidden px-6 pb-20 pt-16 sm:pt-20 lg:px-10">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[560px]">
+          <div className="absolute left-1/2 top-[-220px] h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-secondary/[0.07] blur-[130px]" />
         </div>
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-          {/* Admissions banner - no specific numbers */}
-          <div className="flex flex-wrap items-center gap-3 mb-8">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-high text-secondary font-label-sm text-sm uppercase tracking-wider">
-              <span className="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse" />
-              Admissions Open
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-secondary font-label-sm text-sm">
-              <span className="material-symbols-outlined text-[14px] text-secondary">verified_user</span>
-              Human Verification Protocol
-            </span>
+
+        <div className="relative mx-auto max-w-[1100px]">
+          <p className="eyebrow">Admissions · 2026 Cohort · Classes 9–12</p>
+
+          <h1 className="mt-7 max-w-[900px] font-display text-[52px] font-light leading-[1.02] tracking-[-0.02em] text-on-surface sm:text-[68px] lg:text-[86px]">
+            Prepare for JEE with{' '}
+            <span className="gold-italic">quiet precision</span>.
+          </h1>
+
+          <p className="mt-7 max-w-2xl text-[15px] leading-relaxed text-on-surface-variant sm:text-base">
+            Structured self-paced curricula, weekly batch sessions, and personal mentor calls —
+            engineered for students in Classes 9 to 12 who would rather understand deeply than
+            watch endlessly.
+          </p>
+
+          <div className="mt-11 grid grid-cols-2 gap-x-5 gap-y-7 sm:grid-cols-4">
+            {STEPS.map((step, i) => (
+              <div key={step.label}>
+                <div
+                  className={`h-[3px] rounded-full ${
+                    i === 0 ? 'bg-primary' : 'bg-outline-variant/80'
+                  }`}
+                />
+                <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-on-surface-variant">
+                  <span className="text-on-surface">0{i + 1}.</span> {step.label}
+                </p>
+                <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.14em] text-outline/70">
+                  {step.detail}
+                </p>
+              </div>
+            ))}
           </div>
 
-          {/* Main headline - generic */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-7 space-y-6">
-              <h1 className="font-display text-[54px] lg:text-[64px] font-bold text-on-surface tracking-tight animate-fade-in stagger-1">
-                Strategic JEE Preparation
-              </h1>
-              <p className="font-body-lg text-lg text-on-surface-variant max-w-2xl leading-relaxed animate-slide-up stagger-2">
-                Targeted self-paced curricula for Classes 9–12 paired with weekly batch sessions and personal mentor calls. High-yield precision over passive video marathons.
+          {/* Programme format panel */}
+          <div className="panel mt-14 p-6 shadow-panel sm:p-10">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <h2 className="font-display text-[32px] leading-tight text-on-surface sm:text-[38px]">
+                  Programme Format
+                </h2>
+                <p className="mt-2 max-w-xl text-sm leading-relaxed text-on-surface-variant">
+                  One unified mentorship track for every student — a flat fee whether you join
+                  early or sprint to the exam.
+                </p>
+              </div>
+              <span className="font-mono text-[9px] uppercase tracking-[0.24em] text-outline">
+                1st Edition · 2026
+              </span>
+            </div>
+
+            <div className="hairline my-7" />
+
+            <div className="rounded-[1.4rem] border border-secondary/45 bg-surface-container p-6 sm:p-7">
+              <div className="flex items-center justify-between">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full border border-secondary/40 text-secondary">
+                  <span className="material-symbols-outlined text-[22px]">groups</span>
+                </span>
+                <span className="font-mono text-[9px] uppercase tracking-[0.24em] text-secondary">
+                  Selected
+                </span>
+              </div>
+
+              <h3 className="mt-7 font-display text-[30px] leading-tight text-on-surface sm:text-[34px]">
+                Full Mentorship Track{' '}
+                <span className="text-on-surface-variant">(Classes 9–12)</span>
+              </h3>
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-on-surface-variant">
+                Self-paced modules, weekly batch sessions, and a personal mentor on call. Capped
+                at 50 students per batch so nobody disappears into a video library.
               </p>
-              <div className="flex flex-wrap items-center gap-4 pt-2 animate-slide-up stagger-3">
-                <Link href="/courses" className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-secondary text-on-secondary font-label-md text-sm font-bold shadow-lg shadow-secondary/15 hover:bg-secondary-fixed-dim transition-all active:scale-[0.98] btn-press">
-                  <span>Explore Batches</span>
-                  <span className="material-symbols-outlined text-[18px]">arrow_downward</span>
-                </Link>
-                <Link href="/about" className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-surface-container-high text-on-surface hover:text-secondary hover:bg-surface-bright transition-all font-label-md text-sm">
-                  <span className="material-symbols-outlined text-secondary text-[18px]">verified</span>
-                  How Enrollment Works
-                </Link>
+
+              <div className="mt-7 grid gap-px overflow-hidden rounded-xl border border-outline-variant/60 bg-outline-variant/60 sm:grid-cols-3">
+                {[
+                  ['1:1 mentor calls', 'Weekly, 30 minutes'],
+                  ['Batch sessions', 'Live, twice a week'],
+                  ['Problem archives', 'Curated, JEE-level'],
+                ].map(([title, sub]) => (
+                  <div key={title} className="bg-surface-container-low px-4 py-4">
+                    <p className="text-sm text-on-surface">{title}</p>
+                    <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.16em] text-outline">
+                      {sub}
+                    </p>
+                  </div>
+                ))}
               </div>
             </div>
-            <div className="lg:col-span-5 animate-fade-in stagger-4">
-              {/* Empty placeholder card - no stats */}
-              <div className="p-6 rounded-2xl bg-surface-container space-y-5 shadow-2xl relative overflow-hidden border border-outline-variant/20">
-                <div className="space-y-5">
-                  {/* Placeholder - no specific metrics */}
-                  <div className="h-12 w-12 rounded-xl bg-surface-container-highest flex items-center justify-center opacity-50">
-                    <span className="material-symbols-outlined text-[24px] text-secondary">star</span>
-                  </div>
-                  <p className="text-center text-on-surface-variant text-sm">Key metrics will appear here</p>
-                </div>
-                <div className="space-y-3">
-                  <div className="pt-4 border-t border-outline-variant/20">
-                    <span className="text-on-surface-variant text-xs">Batch Fill</span>
-                    <div className="w-full h-2 bg-surface-container-lowest rounded-full overflow-hidden">
-                      <div className="h-full bg-secondary rounded-full" style={{ width: "100%" }} />
-                    </div>
-                  </div>
-                  <div className="pt-4 border-t border-outline-variant/20">
-                    <span className="text-on-surface-variant text-xs">Mentor Slots</span>
-                    <div className="w-full h-2 bg-surface-container-lowest rounded-full overflow-hidden">
-                      <div className="h-full bg-tertiary rounded-full" style={{ width: "100%" }} />
-                    </div>
-                  </div>
-                </div>
+
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-[1.4rem] border border-outline-variant/60 bg-surface-container-low px-6 py-5">
+              <div>
+                <p className="font-display text-[24px] leading-tight text-on-surface">
+                  Self-Paced Archive
+                </p>
+                <p className="mt-1 text-[13px] text-on-surface-variant">
+                  Recorded modules and problem sets, without the mentor layer.
+                </p>
               </div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-outline">
+                From ₹1,499 / programme
+              </p>
+            </div>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link href="/auth/signup" className="btn-ivory">
+                Begin Application
+                <span className="material-symbols-outlined text-[15px]">arrow_forward</span>
+              </Link>
+              <Link href="/courses" className="btn-ghost">
+                Compare programmes
+                <span className="material-symbols-outlined text-[14px]">arrow_outward</span>
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Courses section - generic */}
-      <section className="w-full py-20 bg-surface">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 space-y-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+      {/* Method */}
+      <section id="method" className="border-t border-outline-variant/50 px-6 py-24 lg:px-10">
+        <div className="mx-auto max-w-[1100px]">
+          <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
-              <div className="flex items-center gap-2 text-secondary font-label-md text-sm uppercase tracking-widest mb-2">
-                <span className="material-symbols-outlined text-[18px]">school</span> Curated Academic Tracks
-              </div>
-              <h2 className="font-display text-[40px] lg:text-[56px] font-bold text-on-surface tracking-tight animate-fade-in">
-                Targeted Batches Available
+              <p className="eyebrow">The Method</p>
+              <h2 className="mt-4 max-w-2xl font-display text-[44px] leading-[1.05] text-on-surface sm:text-[58px]">
+                A small loop, run with{' '}
+                <span className="gold-italic">discipline</span>.
               </h2>
-              <p className="font-body-md text-sm text-on-surface-variant max-w-xl mt-2 animate-slide-up">
-                Browse structured chapter diagnostics, self-paced archives, and verified teacher access for each track.
-              </p>
             </div>
-            <div className="flex items-center gap-2 p-2 rounded-xl bg-surface-container text-on-surface-variant">
-              <span>Max 50 Students/Batch</span>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
-            {/* Card 1: Generic */}
-            <div className="flex flex-col justify-between rounded-2xl bg-surface-container p-6 lg:p-8 shadow-xl hover:bg-surface-container-high transition-all duration-300">
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <span className="px-2.5 py-1 rounded bg-surface-container-lowest text-on-surface-variant font-label-sm text-sm uppercase tracking-wide">Main Jan Sprint</span>
-                  <span className="font-label-sm text-sm text-secondary">Class 11 & 12</span>
-                </div>
-                <h3 className="font-display text-sm font-bold text-on-surface">Rise</h3>
-                <p className="font-body-sm text-xs text-on-surface-variant mt-1">JEE Main Focused Sprint</p>
-                <div className="mt-6 flex items-baseline gap-2 pb-6">
-                  <span className="font-display text-[40px] font-bold text-secondary">₹299</span>
-                  <span className="font-label-sm text-sm text-on-surface-variant uppercase">Single Fee</span>
-                </div>
-                <div className="space-y-2 mb-6">
-                  <label className="font-label-sm text-sm text-on-surface-variant uppercase tracking-wider block">Available Cohort</label>
-                  <div className="p-2.5 rounded-lg bg-surface-container-lowest flex items-center justify-between font-label-sm text-sm">
-                    <span className="text-on-surface font-medium flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-secondary"></span>
-                      Rise 1.0
-                    </span>
-                    <span className="text-secondary font-semibold">Seats Available</span>
-                  </div>
-                </div>
-                <div className="space-y-3 font-body-sm text-xs text-on-surface-variant">
-                  <div className="flex items-start gap-2.5">
-                    <span className="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5">check_circle</span>
-                    <span>Comprehensive course modules</span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <span className="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5">check_circle</span>
-                    <span>Recorded video archives</span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <span className="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5">check_circle</span>
-                    <span>Weekly mentorship sessions</span>
-                  </div>
-                </div>
-              </div>
-              <div className="pt-8 mt-8 space-y-3">
-                <Link href="/courses" className="w-full py-3 rounded-xl bg-surface-container-highest hover:bg-secondary hover:text-on-secondary text-secondary font-label-md text-sm font-semibold transition-all flex items-center justify-center gap-2">
-                  <span>View All Batches</span>
-                  <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
-                </Link>
-                <p className="font-label-sm text-sm text-center text-on-surface-variant flex items-center justify-center gap-1">
-                  <span className="material-symbols-outlined text-[14px] text-secondary">Contact</span>
-                  Admissions team will verify
-                </p>
-              </div>
-            </div>
-
-            {/* Card 2: Generic */}
-            <div className="flex flex-col justify-between rounded-2xl bg-surface-container-high p-6 lg:p-8 shadow-2xl relative shadow-secondary/10 transform lg:-translate-y-2 animate-slide-up stagger-2">
-              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-secondary text-on-secondary font-label-sm text-sm font-bold tracking-widest uppercase">Most Enrolled</div>
-              <div>
-                <div className="flex items-center justify-between mb-4 mt-1">
-                  <span className="px-2.5 py-1 rounded bg-secondary-container text-on-secondary-container font-label-sm text-sm uppercase tracking-wide font-semibold">April Depth Track</span>
-                  <span className="font-label-sm text-sm text-secondary font-semibold">Class 12 & Droppers</span>
-                </div>
-                <h3 className="font-display text-sm font-bold text-on-surface">Spark</h3>
-                <p className="font-body-sm text-xs text-on-surface-variant mt-1">JEE Main April Attempt</p>
-                <div className="mt-6 flex items-baseline gap-2 pb-6">
-                  <span className="font-display text-[40px] font-bold text-secondary">₹499</span>
-                  <span className="font-label-sm text-sm text-on-surface-variant uppercase">Single Fee</span>
-                </div>
-                <div className="space-y-2 mb-6">
-                  <label className="font-label-sm text-sm text-secondary uppercase tracking-wider block font-semibold">Active Cohorts</label>
-                  <div className="grid grid-cols-2 gap-2">
-                    <button className="p-2 rounded-lg bg-surface-container-lowest text-left hover:bg-surface-container font-label-sm text-sm">
-                      <div className="text-on-surface font-medium truncate">Spark 1.0</div>
-                    </button>
-                    <button className="p-2 rounded-lg bg-surface-container-lowest text-left hover:bg-surface-container font-label-sm text-sm">
-                      <div className="text-on-surface font-medium truncate">Spark 2.0</div>
-                    </button>
-                  </div>
-                </div>
-                <div className="space-y-3 font-body-sm text-xs text-on-surface-variant">
-                  <div className="flex items-start gap-2.5">
-                    <span className="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5">check_circle</span>
-                    <span>Complete high-yield modules</span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <span className="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5">check_circle</span>
-                    <span>Multi-tier test archive</span>
-                  </div>
-                </div>
-              </div>
-              <div className="pt-8 mt-8 space-y-3">
-                <Link href="/courses" className="w-full py-3.5 rounded-xl bg-secondary text-on-secondary font-label-md text-sm font-bold shadow-lg shadow-secondary/20 hover:bg-secondary-fixed-dim transition-all flex items-center justify-center gap-2">
-                  <span>Apply Now</span>
-                  <span className="material-symbols-outlined text-[18px]">verified_user</span>
-                </Link>
-                <p className="font-label-sm text-sm text-center text-on-surface-variant flex items-center justify-center gap-1">
-                  <span className="material-symbols-outlined text-[14px] text-secondary">Guidance</span>
-                  NIT Alumni support
-                </p>
-              </div>
-            </div>
-
-            {/* Card 3: Generic */}
-            <div className="flex flex-col justify-between rounded-2xl bg-surface-container p-6 lg:p-8 shadow-xl hover:bg-surface-container-high transition-all duration-300 animate-slide-up stagger-3">
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <span className="px-2.5 py-1 rounded bg-surface-container-lowest text-on-surface-variant font-label-sm text-sm uppercase tracking-wide">Advanced Crucible</span>
-                  <span className="font-label-sm text-sm text-secondary">Top Rank Focus</span>
-                </div>
-                <h3 className="font-display text-sm font-bold text-on-surface">Apex</h3>
-                <p className="font-body-sm text-xs text-on-surface-variant mt-1">JEE Advanced Mastery</p>
-                <div className="mt-6 flex items-baseline gap-2 pb-6">
-                  <span className="font-display text-[40px] font-bold text-secondary">₹699</span>
-                  <span className="font-label-sm text-sm text-on-surface-variant uppercase">Single Fee</span>
-                </div>
-                <div className="space-y-2 mb-6">
-                  <label className="font-label-sm text-sm text-on-surface-variant uppercase tracking-wider block">Target Batches</label>
-                  <div className="grid grid-cols-2 gap-2">
-                    <div className="p-2 rounded-lg bg-surface-container-lowest font-label-sm text-sm">
-                      <div className="text-on-surface font-medium truncate">Apex 1.0</div>
-                    </div>
-                    <div className="p-2 rounded-lg bg-surface-container-lowest font-label-sm text-sm">
-                      <div className="text-on-surface font-medium truncate">Apex 2.0</div>
-                    </div>
-                  </div>
-                </div>
-                <div className="space-y-3 font-body-sm text-xs text-on-surface-variant">
-                  <div className="flex items-start gap-2.5">
-                    <span className="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5">check_circle</span>
-                    <span>Cross-subject problem archives</span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <span className="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5">check_circle</span>
-                    <span>Concurrency locks enforced</span>
-                  </div>
-                </div>
-              </div>
-              <div className="pt-8 mt-8 space-y-3">
-                <Link href="/courses" className="w-full py-3 rounded-xl bg-surface-container-highest hover:bg-secondary hover:text-on-secondary text-secondary font-label-md text-sm font-semibold transition-all flex items-center justify-center gap-2">
-                  <span>Apply Now</span>
-                  <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
-                </Link>
-                <p className="font-label-sm text-sm text-center text-on-surface-variant flex items-center justify-center gap-1">
-                  <span className="material-symbols-outlined text-[14px] text-secondary">Assessment</span>
-                  Diagnostic call required
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Workflow section - generic steps */}
-      <section className="w-full py-20 bg-surface-container-lowest">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 space-y-12">
-          <div className="max-w-3xl space-y-3 animate-fade-in">
-            <div className="inline-flex items-center gap-2 text-secondary font-label-sm text-sm uppercase tracking-wider">
-              <span className="material-symbols-outlined text-[18px]">account_tree</span> Transparent Process
-            </div>
-            <h2 className="font-display text-[40px] lg:text-[56px] font-bold text-on-surface tracking-tight">
-              Enrollment Process
-            </h2>
-            <p className="font-body-md text-sm text-on-surface-variant animate-slide-up">
-              Every aspirant is evaluated and mapped to the correct batch capacity before access is granted.
+            <p className="max-w-xs text-sm leading-relaxed text-on-surface-variant">
+              No marathon lectures. No borrowed toppers’ timetables. A tight feedback loop,
+              repeated until it compounds.
             </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div className="p-6 rounded-2xl bg-surface-container flex flex-col justify-between space-y-4 shadow-md animate-fade-in stagger-1">
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="font-label-sm text-sm font-bold text-secondary">Step 1</span>
-                  <span className="material-symbols-outlined text-[24px] text-secondary">travel_explore</span>
-                </div>
-                <h3 className="font-display text-sm font-semibold text-on-surface">Browse & Select</h3>
-                <p className="font-body-sm text-xs text-on-surface-variant leading-relaxed">
-                  Review available batches and confirm seat availability.
+
+          <div className="mt-14 grid gap-px overflow-hidden rounded-[1.5rem] border border-outline-variant/60 bg-outline-variant/60 md:grid-cols-3">
+            {METHOD.map((item) => (
+              <div key={item.index} className="bg-surface-container-low p-8">
+                <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-secondary">
+                  {item.index}
                 </p>
+                <h3 className="mt-6 font-display text-[32px] text-on-surface">{item.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-on-surface-variant">{item.body}</p>
               </div>
-              <div className="p-2.5 rounded-lg bg-surface-container-lowest text-secondary font-label-sm text-sm">
-                Capacity checked at DB level
+            ))}
+          </div>
+
+          <div className="mt-12 grid gap-8 sm:grid-cols-3">
+            {[
+              ['50', 'students max per batch'],
+              ['2×', 'live sessions every week'],
+              ['3', 'JEE tracks, one mentor'],
+            ].map(([figure, label]) => (
+              <div key={label} className="flex items-baseline gap-4 border-l border-outline-variant/60 pl-5">
+                <span className="stat-figure">{figure}</span>
+                <span className="text-[13px] leading-snug text-on-surface-variant">{label}</span>
               </div>
-            </div>
-            <div className="p-6 rounded-2xl bg-surface-container flex flex-col justify-between space-y-4 shadow-md animate-fade-in stagger-2">
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="font-label-sm text-sm font-bold text-secondary">Step 2</span>
-                  <span className="material-symbols-outlined text-[24px] text-secondary">badge</span>
-                </div>
-                <h3 className="font-display text-sm font-semibold text-on-surface">Submit Application</h3>
-                <p className="font-body-sm text-xs text-on-surface-variant leading-relaxed">
-                  Provide details for student ID allocation.
-                </p>
-              </div>
-              <div className="p-2.5 rounded-lg bg-surface-container-lowest text-secondary font-label-sm text-sm">
-                ID generated immediately
-              </div>
-            </div>
-            <div className="p-6 rounded-2xl bg-surface-container flex flex-col justify-between space-y-4 shadow-md animate-fade-in stagger-3">
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="font-label-sm text-sm font-bold text-secondary">Step 3</span>
-                  <span className="material-symbols-outlined text-[24px] text-secondary">call_quality</span>
-                </div>
-                <h3 className="font-display text-sm font-semibold text-on-surface">Intro Call</h3>
-                <p className="font-body-sm text-xs text-on-surface-variant leading-relaxed">
-                  Mentor discusses syllabus and sets targets.
-                </p>
-              </div>
-              <div className="p-2.5 rounded-lg bg-surface-container-lowest text-secondary font-label-sm text-sm">
-                Within 7-day window
-              </div>
-            </div>
-            <div className="p-6 rounded-2xl bg-surface-container flex flex-col justify-between space-y-4 shadow-md animate-fade-in stagger-4">
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="font-label-sm text-sm font-bold text-secondary">Step 4</span>
-                  <span className="material-symbols-outlined text-[24px] text-secondary">account_balance_wallet</span>
-                </div>
-                <h3 className="font-display text-sm font-semibold text-on-surface">Payment Record</h3>
-                <p className="font-body-sm text-xs text-on-surface-variant leading-relaxed">
-                  UPI/bank transfer logged with timestamp.
-                </p>
-              </div>
-              <div className="p-2.5 rounded-lg bg-surface-container-lowest text-secondary font-label-sm text-sm">
-                Manual reconciliation
-              </div>
-            </div>
-            <div className="p-6 rounded-2xl bg-surface-container flex flex-col justify-between space-y-4 shadow-md animate-fade-in stagger-5">
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="font-label-sm text-sm font-bold text-secondary">Step 5</span>
-                  <span className="material-symbols-outlined text-[24px] text-secondary">admin_panel_settings</span>
-                </div>
-                <h3 className="font-display text-sm font-semibold text-on-surface">Admin Approval</h3>
-                <p className="font-body-sm text-xs text-on-surface-variant leading-relaxed">
-                  Dual-admin clearance locks student to batch.
-                </p>
-              </div>
-              <div className="p-2.5 rounded-lg bg-surface-container-lowest text-secondary font-label-sm text-sm">
-                Credentials dispatched
-              </div>
-            </div>
-            <div className="p-6 rounded-2xl bg-surface-container flex flex-col justify-between space-y-4 shadow-md animate-fade-in stagger-6">
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="font-label-sm text-sm font-bold text-secondary">Step 6</span>
-                  <span className="material-symbols-outlined text-[24px] text-secondary">event_available</span>
-                </div>
-                <h3 className="font-display text-sm font-semibold text-on-surface">Access Granted</h3>
-                <p className="font-body-sm text-xs text-on-surface-variant leading-relaxed">
-                  Immediate access to materials and weekly mentorship.
-                </p>
-              </div>
-              <div className="p-2.5 rounded-lg bg-surface-container-lowest text-secondary font-label-sm text-sm">
-                Post-exam buffer included
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Footer - generic */}
-      <footer className="border-t border-outline-variant/20 bg-surface-container-low">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-12">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
-            <div className="space-y-4">
-              <Link href="/" className="flex items-center gap-2">
-                <span className="text-xl font-display font-bold text-primary">Mentora</span>
-                <span className="text-sm font-semibold text-secondary">.</span>
+      {/* Batches */}
+      <section
+        id="batches"
+        className="border-t border-outline-variant/50 bg-surface-container-lowest/60 px-6 py-24 lg:px-10"
+      >
+        <div className="mx-auto max-w-[1100px]">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <p className="eyebrow">Batches · 2026</p>
+              <h2 className="mt-4 font-display text-[44px] leading-[1.05] text-on-surface sm:text-[58px]">
+                Choose your <span className="gold-italic">distance</span>.
+              </h2>
+            </div>
+            <Link href="/courses" className="btn-outline px-5 py-2.5">
+              Full programme guide
+              <span className="material-symbols-outlined text-[15px]">arrow_outward</span>
+            </Link>
+          </div>
+
+          <div className="mt-14 overflow-hidden rounded-[1.5rem] border border-outline-variant/60">
+            {BATCHES.map((batch, i) => (
+              <Link
+                key={batch.name}
+                href="/courses"
+                className={`group grid items-center gap-6 bg-surface-container-low p-7 transition-colors hover:bg-surface-container sm:p-9 md:grid-cols-12 ${
+                  i !== 0 ? 'border-t border-outline-variant/60' : ''
+                }`}
+              >
+                <div className="md:col-span-1">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-outline">
+                    {batch.index}
+                  </p>
+                </div>
+                <div className="md:col-span-5">
+                  <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-secondary">
+                    {batch.kicker}
+                  </p>
+                  <h3 className="mt-3 font-display text-[40px] leading-none text-on-surface transition-colors group-hover:text-secondary">
+                    {batch.name}
+                  </h3>
+                  <p className="mt-3 max-w-md text-sm leading-relaxed text-on-surface-variant">
+                    {batch.body}
+                  </p>
+                </div>
+                <div className="md:col-span-3">
+                  <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-outline">
+                    Includes
+                  </p>
+                  <p className="mt-2 text-sm text-on-surface-variant">{batch.meta}</p>
+                </div>
+                <div className="flex items-center justify-between gap-4 md:col-span-3 md:justify-end">
+                  <p className="font-display text-[38px] leading-none text-secondary">
+                    {batch.price}
+                  </p>
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full border border-outline-variant/80 text-on-surface-variant transition-all group-hover:border-secondary/60 group-hover:text-secondary">
+                    <span className="material-symbols-outlined text-[18px]">arrow_outward</span>
+                  </span>
+                </div>
               </Link>
-              <p className="font-body-sm text-xs text-on-surface-variant">
-                JEE preparation platform with courses, batches, mentorship, and learning resources.
-              </p>
-            </div>
-            <div>
-              <h4 className="font-label-sm text-sm text-secondary uppercase tracking-widest mb-4">Platform</h4>
-              <ul className="space-y-2">
-                <li><Link href="/courses" className="font-body-sm text-xs text-on-surface-variant hover:text-primary transition-colors">Courses</Link></li>
-                <li><Link href="/about" className="font-body-sm text-xs text-on-surface-variant hover:text-primary transition-colors">About</Link></li>
-                <li><Link href="/contact" className="font-body-sm text-xs text-on-surface-variant hover:text-primary transition-colors">Contact</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-label-sm text-sm text-secondary uppercase tracking-widest mb-4">Portals</h4>
-              <ul className="space-y-2">
-                <li><Link href="/student/dashboard" className="font-body-sm text-xs text-on-surface-variant hover:text-primary transition-colors">Student</Link></li>
-                <li><Link href="/teacher/dashboard" className="font-body-sm text-xs text-on-surface-variant hover:text-primary transition-colors">Teacher</Link></li>
-                <li><Link href="/admin/dashboard" className="font-body-sm text-xs text-on-surface-variant hover:text-primary transition-colors">Admin</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-label-sm text-sm text-secondary uppercase tracking-widest mb-4">Legal</h4>
-              <ul className="space-y-2">
-                <li><a href="#" className="font-body-sm text-xs text-on-surface-variant hover:text-primary transition-colors">Privacy</a></li>
-                <li><a href="#" className="font-body-sm text-xs text-on-surface-variant hover:text-primary transition-colors">Terms</a></li>
-                <li><a href="#" className="font-body-sm text-xs text-on-surface-variant hover:text-primary transition-colors">Privacy (§20)</a></li>
-              </ul>
-            </div>
+            ))}
           </div>
-          <div className="border-t border-outline-variant/20 pt-8">
-            <p className="font-label-sm text-xs text-on-surface-variant text-center">
-              Mentora &copy; 2026. All rights reserved.
-            </p>
+
+          <p className="mt-5 text-center font-mono text-[9px] uppercase tracking-[0.18em] text-outline">
+            Application verified · Seat confirmed at database level · No hidden fees
+          </p>
+        </div>
+      </section>
+
+      {/* Process */}
+      <section className="border-t border-outline-variant/50 px-6 py-24 lg:px-10">
+        <div className="mx-auto max-w-[1100px]">
+          <div className="max-w-2xl">
+            <p className="eyebrow">Admissions</p>
+            <h2 className="mt-4 font-display text-[42px] leading-[1.06] text-on-surface sm:text-[56px]">
+              Four steps. <span className="gold-italic">No theatre.</span>
+            </h2>
+          </div>
+
+          <div className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+            {PROCESS.map(([index, title, body]) => (
+              <div key={index} className="border-t border-outline-variant/70 pt-6">
+                <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-secondary">
+                  {index}
+                </p>
+                <h3 className="mt-4 font-display text-[26px] leading-tight text-on-surface">
+                  {title}
+                </h3>
+                <p className="mt-2 text-[13px] leading-relaxed text-on-surface-variant">{body}</p>
+              </div>
+            ))}
           </div>
         </div>
-      </footer>
+      </section>
+
+      {/* Quote */}
+      <section className="border-t border-outline-variant/50 bg-surface-container-lowest px-6 py-24 lg:px-10">
+        <div className="mx-auto max-w-[900px] text-center">
+          <p className="font-display text-[34px] font-light leading-[1.25] text-on-surface sm:text-[46px]">
+            “The goal isn’t to finish the syllabus. It’s to walk into the exam hall{' '}
+            <span className="gold-italic">unafraid</span>.”
+          </p>
+          <p className="mt-7 font-mono text-[9px] uppercase tracking-[0.26em] text-outline">
+            The Mentora principle · Cohort ’26
+          </p>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="px-6 py-24 lg:px-10">
+        <div className="panel mx-auto max-w-[1100px] px-6 py-16 text-center sm:px-12">
+          <p className="eyebrow">Admissions · Closing 25 Dec</p>
+          <h2 className="mx-auto mt-6 max-w-2xl font-display text-[42px] leading-[1.05] text-on-surface sm:text-[60px]">
+            Your seat is one <span className="gold-italic">conversation</span> away.
+          </h2>
+          <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-on-surface-variant">
+            Begin the five-minute application. We’ll confirm your batch, your mentor, and your
+            first week of work.
+          </p>
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+            <Link href="/auth/signup" className="btn-gold">
+              Apply for Cohort ’26
+              <span className="material-symbols-outlined text-[15px]">arrow_forward</span>
+            </Link>
+            <Link href="/contact" className="btn-outline">
+              Talk to admissions
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <SiteFooter />
     </main>
   );
 }

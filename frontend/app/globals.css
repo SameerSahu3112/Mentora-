@@ -8,15 +8,108 @@
   }
 
   body {
-    @apply bg-surface text-on-surface antialiased;
+    @apply bg-surface text-on-surface font-body antialiased;
     overscroll-behavior: none;
   }
 
+  ::selection {
+    background: rgba(224, 193, 157, 0.32);
+    color: #EAF6F7;
+  }
+
   ::-webkit-scrollbar {
-    display: none;
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #001113;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #40484A;
+    border-radius: 9999px;
+    border: 2px solid #001113;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #5C6B6E;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display font-bold;
+    @apply font-display font-normal;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-mono text-[10px] font-medium uppercase tracking-[0.3em] text-on-surface-variant;
+  }
+
+  .rule {
+    @apply border-outline-variant/60;
+  }
+
+  .panel {
+    @apply rounded-[1.75rem] border border-outline-variant/70 bg-surface-container-low;
+  }
+
+  .panel-raised {
+    @apply rounded-[1.5rem] border border-outline-variant/80 bg-surface-container;
+  }
+
+  .gold-italic {
+    @apply font-display italic text-secondary;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-3 font-mono text-[11px] font-medium uppercase tracking-[0.18em] transition-all duration-300 active:scale-[0.98];
+  }
+
+  .btn-gold {
+    @apply btn bg-secondary text-on-secondary hover:bg-secondary-fixed-dim hover:shadow-glow;
+  }
+
+  .btn-ivory {
+    @apply btn bg-primary text-on-primary hover:bg-primary-fixed hover:shadow-glow;
+  }
+
+  .btn-outline {
+    @apply btn border border-outline-variant bg-transparent text-on-surface hover:border-secondary/70 hover:text-secondary;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-on-surface-variant transition-colors hover:text-secondary;
+  }
+
+  .nav-link {
+    @apply rounded-full px-4 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-on-surface-variant transition-colors hover:text-on-surface;
+  }
+
+  .nav-link-active {
+    @apply bg-surface-container-high text-on-surface;
+  }
+
+  .field {
+    @apply w-full rounded-full border border-outline-variant/80 bg-surface-container-lowest/70 px-5 py-3.5 text-sm text-on-surface outline-none transition-colors placeholder:text-outline/70 focus:border-secondary/60 focus:ring-2 focus:ring-secondary/10;
+  }
+
+  .field-label {
+    @apply mb-2.5 block font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-on-surface-variant;
+  }
+
+  .hairline {
+    @apply border-t border-outline-variant/60;
+  }
+
+  .stat-figure {
+    @apply font-display text-[40px] leading-none text-on-surface;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
   }
 }

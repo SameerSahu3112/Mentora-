@@ -47,7 +47,7 @@ export default function StudentLayout({ children }) {
             </Link>
           </div>
 
-          <div className="hidden md:flex items-center gap-4 text-sm font-medium text-on-surface-variant">
+          <div className="hidden xl:flex items-center gap-4 text-sm font-medium text-on-surface-variant">
             {NAV_LINKS.map((item) => (
               <Link
                 key={item.href}
@@ -87,7 +87,7 @@ export default function StudentLayout({ children }) {
                 onClick={() => setMobileMenuOpen(false)}
                 className={`flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
                   pathname === item.href
-                    ? "bg-primary-container text-on-primary"
+                    ? "bg-primary-container text-on-primary-container"
                     : "text-on-surface-variant hover:bg-surface-container hover:text-on-surface"
                 }`}
               >
@@ -99,7 +99,7 @@ export default function StudentLayout({ children }) {
               onClick={handleSignOut}
               className="mt-4 w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-secondary hover:text-error hover:bg-error/10 transition-colors"
             >
-              <span className="material-symbols-outlined text-[18px]">sign_out</span>
+              <span className="material-symbols-outlined text-[18px]">logout</span>
               Sign Out
             </button>
           </nav>

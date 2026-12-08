@@ -43,11 +43,11 @@ export default function AdminApprovals() {
   return (
     <div>
       <nav className="mb-6">
-        <Link href="/admin/dashboard" className="text-[#0F4C5C] hover:text-[#E9C46A] text-sm font-medium">
+        <Link href="/admin/dashboard" className="text-[#E0C19D] hover:text-[#E0C19D] text-sm font-medium">
           ← Back to Dashboard
         </Link>
       </nav>
-      <h1 className="text-2xl font-bold text-[#0F4C5C] mb-2">Pending Approvals</h1>
+      <h1 className="text-2xl font-bold text-[#E0C19D] mb-2">Pending Approvals</h1>
       <p className="text-secondary mb-6">
         Critical business decisions require approval from both Admin accounts.
       </p>
@@ -59,16 +59,16 @@ export default function AdminApprovals() {
       )}
 
       {approvals.length === 0 ? (
-        <div className="bg-[#082326] p-8 rounded-lg shadow-sm border border-[#8a9294]/20 text-center">
+        <div className="bg-[#082326] p-8 rounded-lg shadow-sm border border-[#8A9294]/20 text-center">
           <p className="text-secondary">No pending approvals.</p>
         </div>
       ) : (
         <div className="space-y-3">
           {approvals.map((approval) => (
-            <div key={approval.id} className="bg-[#082326] p-4 rounded-lg shadow-sm border border-[#8a9294]/20">
+            <div key={approval.id} className="bg-[#082326] p-4 rounded-lg shadow-sm border border-[#8A9294]/20">
               <div className="flex flex-wrap justify-between items-start gap-4">
                 <div>
-                  <h3 className="text-lg font-semibold text-[#E9C46A]">
+                  <h3 className="text-lg font-semibold text-[#E0C19D]">
                     {(approval.action_type || "").replace(/_/g, " ")}
                   </h3>
                   <p className="text-secondary text-sm mt-1">
@@ -80,7 +80,7 @@ export default function AdminApprovals() {
                     type="button"
                     disabled={busyId === approval.id}
                     onClick={() => handleVote(approval.id, "approve")}
-                    className="px-3 py-1.5 rounded bg-[#0F4C5C] text-white text-xs font-semibold hover:bg-[#E9C46A] hover:text-[#00363d] disabled:opacity-50"
+                    className="px-3 py-1.5 rounded bg-[#E0C19D] text-[#402D13] text-xs font-semibold hover:bg-[#FEDDB7] hover:text-[#402D13] disabled:opacity-50"
                   >
                     Approve
                   </button>
@@ -94,7 +94,7 @@ export default function AdminApprovals() {
                   </button>
                 </div>
               </div>
-              <div className="mt-3 text-xs text-[#8a9294]">
+              <div className="mt-3 text-xs text-[#8A9294]">
                 Payload: {JSON.stringify(approval.payload_snapshot || {})}
               </div>
             </div>

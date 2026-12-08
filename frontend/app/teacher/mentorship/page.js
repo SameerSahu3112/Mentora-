@@ -11,7 +11,7 @@ export default function TeacherMentorship() {
   useEffect(() => {
     fetch(`${API_URL}/mentorship/bookings`, { credentials: 'include' })
       .then((res) => res.json())
-      .then((data) => setBookings(data || []))
+      .then((data) => setBookings(Array.isArray(data) ? data : []))
       .catch(() => setBookings([]))
       .finally(() => setLoading(false));
   }, []);
@@ -35,23 +35,23 @@ export default function TeacherMentorship() {
   return (
     <main className="min-h-screen bg-[#001719] p-6">
       <div className="max-w-4xl mx-auto">
-        <nav className="mb-6"><a href="/teacher/dashboard" className="text-[#0F4C5C] hover:text-[#0F4C5C] text-sm font-medium">← Back to Dashboard</a></nav>
-        <h1 className="text-2xl font-bold text-[#0F4C5C] mb-6">Mentorship Bookings</h1>
+        <nav className="mb-6"><a href="/teacher/dashboard" className="text-[#E0C19D] hover:text-[#E0C19D] text-sm font-medium">← Back to Dashboard</a></nav>
+        <h1 className="text-2xl font-bold text-[#E0C19D] mb-6">Mentorship Bookings</h1>
 
         {bookings.length === 0 ? (
-          <div className="bg-[#082326] p-8 rounded-lg shadow-sm border border-[#8a9294]/20 text-center">
+          <div className="bg-[#082326] p-8 rounded-lg shadow-sm border border-[#8A9294]/20 text-center">
             <p className="text-muted">No bookings yet.</p>
           </div>
         ) : (
           <div className="space-y-3">
             {bookings.map((booking) => (
-              <div key={booking.id} className="bg-[#082326] p-3 rounded-lg shadow-sm border border-[#8a9294]/20">
+              <div key={booking.id} className="bg-[#082326] p-3 rounded-lg shadow-sm border border-[#8A9294]/20">
                 <div className="flex justify-between items-start">
                   <div>
-                    <h3 className="text-sm font-medium text-[#0F4C5C]">Booking #{booking.id.slice(-6)}</h3>
+                    <h3 className="text-sm font-medium text-[#E0C19D]">Booking #{booking.id.slice(-6)}</h3>
                     <p className="text-secondary text-sm mt-1">Preferred: {new Date(booking.preferred_time).toLocaleString()}</p>
                   </div>
-                  <span className={`px-2 py-1 text-xs font-semibold rounded ${statusColors[booking.status] || 'bg-[#8a9294]/20 text-[#8a9294] border border-[#8a9294]'}`}>
+                  <span className={`px-2 py-1 text-xs font-semibold rounded ${statusColors[booking.status] || 'bg-[#8A9294]/20 text-[#8A9294] border border-[#8A9294]'}`}>
                     {booking.status}
                   </span>
                 </div>

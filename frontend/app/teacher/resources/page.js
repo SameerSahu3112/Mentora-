@@ -11,7 +11,7 @@ export default function TeacherResources() {
   useEffect(() => {
     fetch(`${API_URL}/resources/teacher/resources`, { credentials: 'include' })
       .then((res) => res.json())
-      .then((data) => setResources(data || []))
+      .then((data) => setResources(Array.isArray(data) ? data : []))
       .catch(() => setResources([]))
       .finally(() => setLoading(false));
   }, []);
@@ -27,26 +27,26 @@ export default function TeacherResources() {
   return (
     <main className="min-h-screen bg-[#001719] p-6">
       <div className="max-w-4xl mx-auto">
-        <nav className="mb-6"><a href="/teacher/dashboard" className="text-[#0F4C5C] hover:text-[#0F4C5C] text-sm font-medium">← Back to Dashboard</a></nav>
-        <h1 className="text-2xl font-bold text-[#0F4C5C] mb-6">My Resources</h1>
+        <nav className="mb-6"><a href="/teacher/dashboard" className="text-[#E0C19D] hover:text-[#E0C19D] text-sm font-medium">← Back to Dashboard</a></nav>
+        <h1 className="text-2xl font-bold text-[#E0C19D] mb-6">My Resources</h1>
 
         <div className="flex justify-between items-center mb-4">
           <button className="btn-primary">Create Resource</button>
         </div>
 
         {resources.length === 0 ? (
-          <div className="bg-[#082326] p-8 rounded-lg shadow-sm border border-[#8a9294]/20 text-center">
+          <div className="bg-[#082326] p-8 rounded-lg shadow-sm border border-[#8A9294]/20 text-center">
             <p className="text-muted">No resources yet.</p>
           </div>
         ) : (
           <div className="space-y-3">
             {resources.map((resource) => (
-              <div key={resource.id} className="bg-[#082326] p-3 rounded-lg shadow-sm border border-[#8a9294]/20 flex justify-between items-center">
+              <div key={resource.id} className="bg-[#082326] p-3 rounded-lg shadow-sm border border-[#8A9294]/20 flex justify-between items-center">
                 <div>
-                  <h3 className="text-sm font-medium text-[#0F4C5C]">{resource.title}</h3>
+                  <h3 className="text-sm font-medium text-[#E0C19D]">{resource.title}</h3>
                   <p className="text-xs text-secondary">{resource.type}</p>
                 </div>
-                <span className={`px-2 py-1 text-xs font-semibold rounded ${resource.isPublished ? 'bg-[#E9C46A]/20 text-[#E9C46A]' : 'bg-[#E9C46A]/20 text-[#E9C46A]'}`}>
+                <span className={`px-2 py-1 text-xs font-semibold rounded ${resource.isPublished ? 'bg-[#E0C19D]/20 text-[#E0C19D]' : 'bg-[#E0C19D]/20 text-[#E0C19D]'}`}>
                   {resource.isPublished ? 'Published' : 'Draft'}
                 </span>
               </div>

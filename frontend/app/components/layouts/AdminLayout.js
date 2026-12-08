@@ -22,7 +22,7 @@ const NAV_LINKS = [
 ];
 
 export default function AdminLayout({ children }) {
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
@@ -59,7 +59,7 @@ export default function AdminLayout({ children }) {
                   onClick={() => setSidebarOpen(false)}
                   className={`flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
                     isActive
-                      ? "bg-primary-container text-on-primary"
+                      ? "bg-primary-container text-on-primary-container"
                       : "text-on-surface-variant hover:bg-surface-container hover:text-on-surface"
                   }`}
                 >
@@ -74,7 +74,7 @@ export default function AdminLayout({ children }) {
               onClick={handleSignOut}
               className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-secondary hover:text-error hover:bg-error/10 transition-colors"
             >
-              <span className="material-symbols-outlined text-[18px]">sign_out</span>
+              <span className="material-symbols-outlined text-[18px]">logout</span>
               Sign Out
             </button>
           </div>
@@ -82,7 +82,7 @@ export default function AdminLayout({ children }) {
       </aside>
 
       {/* Mobile overlay */}
-      {sidebarOpen && typeof window !== "undefined" && window.innerWidth < 1024 && (
+      {sidebarOpen && (
         <div
           className="fixed inset-0 bg-black/40 z-30 lg:hidden"
           onClick={() => setSidebarOpen(false)}
@@ -110,7 +110,7 @@ export default function AdminLayout({ children }) {
                 onClick={handleSignOut}
                 className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md transition-colors"
               >
-                <span className="material-symbols-outlined text-[16px]">sign_out</span>
+                <span className="material-symbols-outlined text-[16px]">logout</span>
                 Sign Out
               </button>
             </div>

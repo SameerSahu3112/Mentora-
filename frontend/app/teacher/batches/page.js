@@ -11,7 +11,7 @@ export default function TeacherBatches() {
   useEffect(() => {
     fetch(`${API_URL}/batches/`, { credentials: 'include' })
       .then((res) => res.json())
-      .then((data) => setBatches(data || []))
+      .then((data) => setBatches(Array.isArray(data) ? data : []))
       .catch(() => setBatches([]))
       .finally(() => setLoading(false));
   }, []);
@@ -27,22 +27,22 @@ export default function TeacherBatches() {
   return (
     <main className="min-h-screen bg-[#001719] p-6">
       <div className="max-w-4xl mx-auto">
-        <nav className="mb-6"><a href="/teacher/dashboard" className="text-[#0F4C5C] hover:text-[#0F4C5C] text-sm font-medium">← Back to Dashboard</a></nav>
-        <h1 className="text-2xl font-bold text-[#0F4C5C] mb-6">Assigned Batches</h1>
+        <nav className="mb-6"><a href="/teacher/dashboard" className="text-[#E0C19D] hover:text-[#E0C19D] text-sm font-medium">← Back to Dashboard</a></nav>
+        <h1 className="text-2xl font-bold text-[#E0C19D] mb-6">Assigned Batches</h1>
         {batches.length === 0 ? (
-          <div className="bg-[#082326] p-8 rounded-lg shadow-sm border border-[#8a9294]/20 text-center">
+          <div className="bg-[#082326] p-8 rounded-lg shadow-sm border border-[#8A9294]/20 text-center">
             <p className="text-muted">No batches assigned to you.</p>
           </div>
         ) : (
           <div className="space-y-4">
             {batches.map((batch) => (
-              <div key={batch.id} className="bg-[#082326] p-4 rounded-lg shadow-sm border border-[#8a9294]/20">
+              <div key={batch.id} className="bg-[#082326] p-4 rounded-lg shadow-sm border border-[#8A9294]/20">
                 <div className="flex justify-between items-start">
                   <div>
-                    <h3 className="text-lg font-semibold text-[#0F4C5C]">{batch.name}</h3>
+                    <h3 className="text-lg font-semibold text-[#E0C19D]">{batch.name}</h3>
                     <p className="text-secondary text-sm">{batch.course_name || 'Course'}</p>
                   </div>
-                  <span className={`px-2 py-1 text-xs font-semibold rounded ${batch.status === 'active' ? 'bg-[#E9C46A]/20 text-[#E9C46A]' : 'bg-[#E9C46A]/20 text-[#E9C46A]'}`}>
+                  <span className={`px-2 py-1 text-xs font-semibold rounded ${batch.status === 'active' ? 'bg-[#E0C19D]/20 text-[#E0C19D]' : 'bg-[#E0C19D]/20 text-[#E0C19D]'}`}>
                     {batch.status}
                   </span>
                 </div>

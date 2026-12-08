@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { teacherAPI } from "@/app/lib/api";
-import TeacherLayout from "@/app/components/layouts/TeacherLayout";
 
 export default function TeacherDashboard() {
   const [stats, setStats] = useState({
@@ -37,52 +36,46 @@ export default function TeacherDashboard() {
 
   if (loading) {
     return (
-      <TeacherLayout>
+      <>
         <div className="flex items-center justify-center h-96">
           <div className="animate-pulse h-8 w-48 bg-surface-container rounded" />
         </div>
-      </TeacherLayout>
+      </>
     );
   }
 
   return (
-    <TeacherLayout>
-      <section className="py-12 bg-surface-container-lowest">
-        <div className="max-w-7xl mx-auto px-6">
-          <h1 className="font-display text-[36px] text-on-surface tracking-tight mb-4">
+    <>
+            <section className="bg-surface-container-lowest py-12">
+        <div className="mx-auto max-w-7xl px-6">
+          <p className="eyebrow">Faculty desk · Cohort ’26</p>
+          <h1 className="mt-4 font-display text-[46px] leading-none text-on-surface">
             Teacher Dashboard
           </h1>
-          <p className="font-body-md text-on-surface-variant mb-6">
-            Your teaching dashboard. All data populates from assigned batches.
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-on-surface-variant">
+            Your teaching desk. Data populates from your assigned batches.
           </p>
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
-            <div className="bg-surface-container p-4 rounded-xl border border-outline-variant/20">
-              <div className="flex items-center justify-between">
-                <span>My Batches</span>
-                <span className="font-display text-bold">{stats.assigned_batches}</span>
-              </div>
+
+          <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="panel p-6">
+              <p className="eyebrow">My batches</p>
+              <p className="mt-4 font-display text-[46px] leading-none text-secondary">{stats.assigned_batches}</p>
             </div>
-            <div className="bg-surface-container p-4 rounded-xl border border-outline-variant/20">
-              <div className="flex items-center justify-between">
-                <span>Published Resources</span>
-                <span className="font-display text-bold">{stats.published_assets}</span>
-              </div>
+            <div className="panel p-6">
+              <p className="eyebrow">Published resources</p>
+              <p className="mt-4 font-display text-[46px] leading-none text-secondary">{stats.published_assets}</p>
             </div>
-            <div className="bg-surface-container p-4 rounded-xl border border-outline-variant/20">
-              <div className="flex items-center justify-between">
-                <span>1-on-1 Pending</span>
-                <span className="font-display text-bold">{stats.pending_1on1}</span>
-              </div>
+            <div className="panel p-6">
+              <p className="eyebrow">1-on-1 pending</p>
+              <p className="mt-4 font-display text-[46px] leading-none text-secondary">{stats.pending_1on1}</p>
             </div>
-            <div className="bg-surface-container p-4 rounded-xl border border-outline-variant/20">
-              <div className="flex items-center justify-between">
-                <span>Attendance Rate</span>
-                <span className="font-display text-bold">{stats.attendance_rate}</span>
-              </div>
+            <div className="panel p-6">
+              <p className="eyebrow">Attendance rate</p>
+              <p className="mt-4 font-display text-[46px] leading-none text-secondary">{stats.attendance_rate}</p>
             </div>
           </div>
         </div>
       </section>
-    </TeacherLayout>
+    </>
   );
 }
